@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 
 namespace Impeller.Internal
 {
-    internal static unsafe partial class NativeMethods
+    public static unsafe partial class NativeMethods
     {
 #if IOS || MACOS || TVOS || MACCATALYST
         const string __DllName = "__Internal";
@@ -43,7 +43,7 @@ namespace Impeller.Internal
         ///  @return     The version of the standalone API.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGetVersion", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern uint ImpellerGetVersion();
+        public static extern uint ImpellerGetVersion();
 
         /// <summary>
         ///  @brief      Create an OpenGL(ES) Impeller context.
@@ -73,7 +73,7 @@ namespace Impeller.Internal
         ///  @return     The context or NULL if one cannot be created.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextCreateOpenGLESNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerContext_* ImpellerContextCreateOpenGLESNew(uint version, delegate* unmanaged[Cdecl]<byte*, void*, void*> gl_proc_address_callback, void* gl_proc_address_callback_user_data);
+        public static extern ImpellerContext_* ImpellerContextCreateOpenGLESNew(uint version, delegate* unmanaged[Cdecl]<byte*, void*, void*> gl_proc_address_callback, void* gl_proc_address_callback_user_data);
 
         /// <summary>
         ///  @brief      Create a Metal context using the system default Metal device.
@@ -83,7 +83,7 @@ namespace Impeller.Internal
         ///  @return     The Metal context or NULL if one cannot be created.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextCreateMetalNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerContext_* ImpellerContextCreateMetalNew(uint version);
+        public static extern ImpellerContext_* ImpellerContextCreateMetalNew(uint version);
 
         /// <summary>
         ///  @brief      Create a Vulkan context using the provided Vulkan Settings.
@@ -94,7 +94,7 @@ namespace Impeller.Internal
         ///  @return     The Vulkan context or NULL if one cannot be created.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextCreateVulkanNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerContext_* ImpellerContextCreateVulkanNew(uint version, ImpellerContextVulkanSettings* settings);
+        public static extern ImpellerContext_* ImpellerContextCreateVulkanNew(uint version, ImpellerContextVulkanSettings* settings);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -103,7 +103,7 @@ namespace Impeller.Internal
         ///  @param[in]  context  The context.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerContextRetain(ImpellerContext_* context);
+        public static extern void ImpellerContextRetain(ImpellerContext_* context);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -112,7 +112,7 @@ namespace Impeller.Internal
         ///  @param[in]  context  The context.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerContextRelease(ImpellerContext_* context);
+        public static extern void ImpellerContextRelease(ImpellerContext_* context);
 
         /// <summary>
         ///  @brief      Get internal Vulkan handles managed by the given Vulkan context.
@@ -130,7 +130,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerContextGetVulkanInfo", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerContextGetVulkanInfo(ImpellerContext_* context, ImpellerContextVulkanInfo* out_vulkan_info);
+        public static extern bool ImpellerContextGetVulkanInfo(ImpellerContext_* context, ImpellerContextVulkanInfo* out_vulkan_info);
 
         /// <summary>
         ///  @brief      Create a new Vulkan swapchain using a VkSurfaceKHR instance.
@@ -146,7 +146,7 @@ namespace Impeller.Internal
         ///  @return     The vulkan swapchain.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerVulkanSwapchainCreateNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerVulkanSwapchain_* ImpellerVulkanSwapchainCreateNew(ImpellerContext_* context, void* vulkan_surface_khr);
+        public static extern ImpellerVulkanSwapchain_* ImpellerVulkanSwapchainCreateNew(ImpellerContext_* context, void* vulkan_surface_khr);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -155,7 +155,7 @@ namespace Impeller.Internal
         ///  @param[in]  swapchain  The swapchain.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerVulkanSwapchainRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerVulkanSwapchainRetain(ImpellerVulkanSwapchain_* swapchain);
+        public static extern void ImpellerVulkanSwapchainRetain(ImpellerVulkanSwapchain_* swapchain);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -164,7 +164,7 @@ namespace Impeller.Internal
         ///  @param[in]  swapchain  The swapchain.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerVulkanSwapchainRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerVulkanSwapchainRelease(ImpellerVulkanSwapchain_* swapchain);
+        public static extern void ImpellerVulkanSwapchainRelease(ImpellerVulkanSwapchain_* swapchain);
 
         /// <summary>
         ///  @brief      A potentially blocking operation, acquires the next surface to
@@ -177,7 +177,7 @@ namespace Impeller.Internal
         ///  @return     The surface if one could be obtained, NULL otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerVulkanSwapchainAcquireNextSurfaceNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerSurface_* ImpellerVulkanSwapchainAcquireNextSurfaceNew(ImpellerVulkanSwapchain_* swapchain);
+        public static extern ImpellerSurface_* ImpellerVulkanSwapchainAcquireNextSurfaceNew(ImpellerVulkanSwapchain_* swapchain);
 
         /// <summary>
         ///  @brief      Create a new surface by wrapping an existing framebuffer object.
@@ -194,7 +194,7 @@ namespace Impeller.Internal
         ///  @return     The surface if once can be created, NULL otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfaceCreateWrappedFBONew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerSurface_* ImpellerSurfaceCreateWrappedFBONew(ImpellerContext_* context, ulong fbo, uint format, ImpellerISize* size);
+        public static extern ImpellerSurface_* ImpellerSurfaceCreateWrappedFBONew(ImpellerContext_* context, ulong fbo, uint format, ImpellerISize* size);
 
         /// <summary>
         ///  @brief      Create a surface by wrapping a Metal drawable. This is useful
@@ -212,7 +212,7 @@ namespace Impeller.Internal
         ///  @return     The surface if one could be wrapped, NULL otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfaceCreateWrappedMetalDrawableNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerSurface_* ImpellerSurfaceCreateWrappedMetalDrawableNew(ImpellerContext_* context, void* metal_drawable);
+        public static extern ImpellerSurface_* ImpellerSurfaceCreateWrappedMetalDrawableNew(ImpellerContext_* context, void* metal_drawable);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -221,7 +221,7 @@ namespace Impeller.Internal
         ///  @param[in]  surface  The surface.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfaceRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerSurfaceRetain(ImpellerSurface_* surface);
+        public static extern void ImpellerSurfaceRetain(ImpellerSurface_* surface);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -230,7 +230,7 @@ namespace Impeller.Internal
         ///  @param[in]  surface  The surface.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfaceRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerSurfaceRelease(ImpellerSurface_* surface);
+        public static extern void ImpellerSurfaceRelease(ImpellerSurface_* surface);
 
         /// <summary>
         ///  @brief      Draw a display list onto the surface. The same display list can
@@ -251,7 +251,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfaceDrawDisplayList", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerSurfaceDrawDisplayList(ImpellerSurface_* surface, ImpellerDisplayList_* display_list);
+        public static extern bool ImpellerSurfaceDrawDisplayList(ImpellerSurface_* surface, ImpellerDisplayList_* display_list);
 
         /// <summary>
         ///  @brief      Present the surface to the underlying window system.
@@ -262,7 +262,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerSurfacePresent", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerSurfacePresent(ImpellerSurface_* surface);
+        public static extern bool ImpellerSurfacePresent(ImpellerSurface_* surface);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -271,7 +271,7 @@ namespace Impeller.Internal
         ///  @param[in]  path  The path.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathRetain(ImpellerPath_* path);
+        public static extern void ImpellerPathRetain(ImpellerPath_* path);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -280,7 +280,7 @@ namespace Impeller.Internal
         ///  @param[in]  path  The path.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathRelease(ImpellerPath_* path);
+        public static extern void ImpellerPathRelease(ImpellerPath_* path);
 
         /// <summary>
         ///  @brief      Get the bounds of the path.
@@ -293,7 +293,7 @@ namespace Impeller.Internal
         ///  @param[out] out_bounds  The conservative bounds of the path.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathGetBounds", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathGetBounds(ImpellerPath_* path, ImpellerRect* out_bounds);
+        public static extern void ImpellerPathGetBounds(ImpellerPath_* path, ImpellerRect* out_bounds);
 
         /// <summary>
         ///  @brief      Create a new path builder. Paths themselves are immutable.
@@ -302,7 +302,7 @@ namespace Impeller.Internal
         ///  @return     The path builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerPathBuilder_* ImpellerPathBuilderNew();
+        public static extern ImpellerPathBuilder_* ImpellerPathBuilderNew();
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -311,7 +311,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderRetain(ImpellerPathBuilder_* builder);
+        public static extern void ImpellerPathBuilderRetain(ImpellerPathBuilder_* builder);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -320,7 +320,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderRelease(ImpellerPathBuilder_* builder);
+        public static extern void ImpellerPathBuilderRelease(ImpellerPathBuilder_* builder);
 
         /// <summary>
         ///  @brief      Move the cursor to the specified location.
@@ -329,7 +329,7 @@ namespace Impeller.Internal
         ///  @param[in]  location  The location.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderMoveTo", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderMoveTo(ImpellerPathBuilder_* builder, ImpellerPoint* location);
+        public static extern void ImpellerPathBuilderMoveTo(ImpellerPathBuilder_* builder, ImpellerPoint* location);
 
         /// <summary>
         ///  @brief      Add a line segment from the current cursor location to the given
@@ -339,7 +339,7 @@ namespace Impeller.Internal
         ///  @param[in]  location  The location.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderLineTo", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderLineTo(ImpellerPathBuilder_* builder, ImpellerPoint* location);
+        public static extern void ImpellerPathBuilderLineTo(ImpellerPathBuilder_* builder, ImpellerPoint* location);
 
         /// <summary>
         ///  @brief      Add a quadratic curve from whose start point is the cursor to
@@ -352,7 +352,7 @@ namespace Impeller.Internal
         ///  @param[in]  end_point      The end point.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderQuadraticCurveTo", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderQuadraticCurveTo(ImpellerPathBuilder_* builder, ImpellerPoint* control_point, ImpellerPoint* end_point);
+        public static extern void ImpellerPathBuilderQuadraticCurveTo(ImpellerPathBuilder_* builder, ImpellerPoint* control_point, ImpellerPoint* end_point);
 
         /// <summary>
         ///  @brief      Add a cubic curve whose start point is current cursor location
@@ -368,7 +368,7 @@ namespace Impeller.Internal
         ///  @param[in]  end_point        The end point
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderCubicCurveTo", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderCubicCurveTo(ImpellerPathBuilder_* builder, ImpellerPoint* control_point_1, ImpellerPoint* control_point_2, ImpellerPoint* end_point);
+        public static extern void ImpellerPathBuilderCubicCurveTo(ImpellerPathBuilder_* builder, ImpellerPoint* control_point_1, ImpellerPoint* control_point_2, ImpellerPoint* end_point);
 
         /// <summary>
         ///  @brief      Adds a rectangle to the path.
@@ -377,7 +377,7 @@ namespace Impeller.Internal
         ///  @param[in]  rect     The rectangle.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderAddRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderAddRect(ImpellerPathBuilder_* builder, ImpellerRect* rect);
+        public static extern void ImpellerPathBuilderAddRect(ImpellerPathBuilder_* builder, ImpellerRect* rect);
 
         /// <summary>
         ///  @brief      Add an arc to the path.
@@ -388,7 +388,7 @@ namespace Impeller.Internal
         ///  @param[in]  end_angle_degrees    The end angle in degrees.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderAddArc", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderAddArc(ImpellerPathBuilder_* builder, ImpellerRect* oval_bounds, float start_angle_degrees, float end_angle_degrees);
+        public static extern void ImpellerPathBuilderAddArc(ImpellerPathBuilder_* builder, ImpellerRect* oval_bounds, float start_angle_degrees, float end_angle_degrees);
 
         /// <summary>
         ///  @brief      Add an oval to the path.
@@ -397,7 +397,7 @@ namespace Impeller.Internal
         ///  @param[in]  oval_bounds  The oval bounds.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderAddOval", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderAddOval(ImpellerPathBuilder_* builder, ImpellerRect* oval_bounds);
+        public static extern void ImpellerPathBuilderAddOval(ImpellerPathBuilder_* builder, ImpellerRect* oval_bounds);
 
         /// <summary>
         ///  @brief      Add a rounded rect with potentially non-uniform radii to the
@@ -408,7 +408,7 @@ namespace Impeller.Internal
         ///  @param[in]  rounding_radii  The rounding radii.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderAddRoundedRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderAddRoundedRect(ImpellerPathBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* rounding_radii);
+        public static extern void ImpellerPathBuilderAddRoundedRect(ImpellerPathBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* rounding_radii);
 
         /// <summary>
         ///  @brief      Close the path.
@@ -416,7 +416,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderClose", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPathBuilderClose(ImpellerPathBuilder_* builder);
+        public static extern void ImpellerPathBuilderClose(ImpellerPathBuilder_* builder);
 
         /// <summary>
         ///  @brief      Create a new path by copying the existing built-up path. The
@@ -428,7 +428,7 @@ namespace Impeller.Internal
         ///  @return     The impeller path.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderCopyPathNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerPath_* ImpellerPathBuilderCopyPathNew(ImpellerPathBuilder_* builder, uint fill);
+        public static extern ImpellerPath_* ImpellerPathBuilderCopyPathNew(ImpellerPathBuilder_* builder, uint fill);
 
         /// <summary>
         ///  @brief      Create a new path using the existing built-up path. The existing
@@ -440,7 +440,7 @@ namespace Impeller.Internal
         ///  @return     The impeller path.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPathBuilderTakePathNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerPath_* ImpellerPathBuilderTakePathNew(ImpellerPathBuilder_* builder, uint fill);
+        public static extern ImpellerPath_* ImpellerPathBuilderTakePathNew(ImpellerPathBuilder_* builder, uint fill);
 
         /// <summary>
         ///  @brief      Create a new paint with default values.
@@ -448,7 +448,7 @@ namespace Impeller.Internal
         ///  @return     The impeller paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerPaint_* ImpellerPaintNew();
+        public static extern ImpellerPaint_* ImpellerPaintNew();
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -457,7 +457,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint  The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintRetain(ImpellerPaint_* paint);
+        public static extern void ImpellerPaintRetain(ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -466,7 +466,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint  The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintRelease(ImpellerPaint_* paint);
+        public static extern void ImpellerPaintRelease(ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Set the paint color.
@@ -475,7 +475,7 @@ namespace Impeller.Internal
         ///  @param[in]  color  The color.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetColor", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetColor(ImpellerPaint_* paint, ImpellerColor* color);
+        public static extern void ImpellerPaintSetColor(ImpellerPaint_* paint, ImpellerColor* color);
 
         /// <summary>
         ///  @brief      Set the paint blend mode. The blend mode controls how the new
@@ -486,7 +486,7 @@ namespace Impeller.Internal
         ///  @param[in]  mode   The mode.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetBlendMode", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetBlendMode(ImpellerPaint_* paint, uint mode);
+        public static extern void ImpellerPaintSetBlendMode(ImpellerPaint_* paint, uint mode);
 
         /// <summary>
         ///  @brief      Set the paint draw style. The style controls if the closed
@@ -496,7 +496,7 @@ namespace Impeller.Internal
         ///  @param[in]  style  The style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetDrawStyle", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetDrawStyle(ImpellerPaint_* paint, uint style);
+        public static extern void ImpellerPaintSetDrawStyle(ImpellerPaint_* paint, uint style);
 
         /// <summary>
         ///  @brief      Sets how strokes rendered using this paint are capped.
@@ -505,7 +505,7 @@ namespace Impeller.Internal
         ///  @param[in]  cap    The stroke cap style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetStrokeCap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetStrokeCap(ImpellerPaint_* paint, uint cap);
+        public static extern void ImpellerPaintSetStrokeCap(ImpellerPaint_* paint, uint cap);
 
         /// <summary>
         ///  @brief      Sets how strokes rendered using this paint are joined.
@@ -514,7 +514,7 @@ namespace Impeller.Internal
         ///  @param[in]  join   The join.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetStrokeJoin", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetStrokeJoin(ImpellerPaint_* paint, uint join);
+        public static extern void ImpellerPaintSetStrokeJoin(ImpellerPaint_* paint, uint join);
 
         /// <summary>
         ///  @brief      Set the width of the strokes rendered using this paint.
@@ -523,7 +523,7 @@ namespace Impeller.Internal
         ///  @param[in]  width  The width.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetStrokeWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetStrokeWidth(ImpellerPaint_* paint, float width);
+        public static extern void ImpellerPaintSetStrokeWidth(ImpellerPaint_* paint, float width);
 
         /// <summary>
         ///  @brief      Set the miter limit of the strokes rendered using this paint.
@@ -532,7 +532,7 @@ namespace Impeller.Internal
         ///  @param[in]  miter  The miter limit.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetStrokeMiter", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetStrokeMiter(ImpellerPaint_* paint, float miter);
+        public static extern void ImpellerPaintSetStrokeMiter(ImpellerPaint_* paint, float miter);
 
         /// <summary>
         ///  @brief      Set the color filter of the paint.
@@ -545,7 +545,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_filter  The color filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetColorFilter", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetColorFilter(ImpellerPaint_* paint, ImpellerColorFilter_* color_filter);
+        public static extern void ImpellerPaintSetColorFilter(ImpellerPaint_* paint, ImpellerColorFilter_* color_filter);
 
         /// <summary>
         ///  @brief      Set the color source of the paint.
@@ -557,7 +557,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_source  The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetColorSource", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetColorSource(ImpellerPaint_* paint, ImpellerColorSource_* color_source);
+        public static extern void ImpellerPaintSetColorSource(ImpellerPaint_* paint, ImpellerColorSource_* color_source);
 
         /// <summary>
         ///  @brief      Set the image filter of a paint.
@@ -569,7 +569,7 @@ namespace Impeller.Internal
         ///  @param[in]  image_filter  The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetImageFilter", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetImageFilter(ImpellerPaint_* paint, ImpellerImageFilter_* image_filter);
+        public static extern void ImpellerPaintSetImageFilter(ImpellerPaint_* paint, ImpellerImageFilter_* image_filter);
 
         /// <summary>
         ///  @brief      Set the mask filter of a paint.
@@ -578,7 +578,7 @@ namespace Impeller.Internal
         ///  @param[in]  mask_filter  The mask filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerPaintSetMaskFilter", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerPaintSetMaskFilter(ImpellerPaint_* paint, ImpellerMaskFilter_* mask_filter);
+        public static extern void ImpellerPaintSetMaskFilter(ImpellerPaint_* paint, ImpellerMaskFilter_* mask_filter);
 
         /// <summary>
         ///  @brief      Create a texture with decompressed bytes.
@@ -614,7 +614,7 @@ namespace Impeller.Internal
         ///              otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTextureCreateWithContentsNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerTexture_* ImpellerTextureCreateWithContentsNew(ImpellerContext_* context, ImpellerTextureDescriptor* descriptor, ImpellerMapping* contents, void* contents_on_release_user_data);
+        public static extern ImpellerTexture_* ImpellerTextureCreateWithContentsNew(ImpellerContext_* context, ImpellerTextureDescriptor* descriptor, ImpellerMapping* contents, void* contents_on_release_user_data);
 
         /// <summary>
         ///  @brief      Create a texture with an externally created OpenGL texture
@@ -641,7 +641,7 @@ namespace Impeller.Internal
         ///              texture handle, NULL otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTextureCreateWithOpenGLTextureHandleNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerTexture_* ImpellerTextureCreateWithOpenGLTextureHandleNew(ImpellerContext_* context, ImpellerTextureDescriptor* descriptor, ulong handle);
+        public static extern ImpellerTexture_* ImpellerTextureCreateWithOpenGLTextureHandleNew(ImpellerContext_* context, ImpellerTextureDescriptor* descriptor, ulong handle);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -650,7 +650,7 @@ namespace Impeller.Internal
         ///  @param[in]  texture  The texture.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTextureRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerTextureRetain(ImpellerTexture_* texture);
+        public static extern void ImpellerTextureRetain(ImpellerTexture_* texture);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -659,7 +659,7 @@ namespace Impeller.Internal
         ///  @param[in]  texture  The texture.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTextureRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerTextureRelease(ImpellerTexture_* texture);
+        public static extern void ImpellerTextureRelease(ImpellerTexture_* texture);
 
         /// <summary>
         ///  @brief      Get the OpenGL handle associated with this texture. If this is
@@ -675,7 +675,7 @@ namespace Impeller.Internal
         ///  @return     The OpenGL handle if one is available, GL_NONE otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTextureGetOpenGLHandle", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ulong ImpellerTextureGetOpenGLHandle(ImpellerTexture_* texture);
+        public static extern ulong ImpellerTextureGetOpenGLHandle(ImpellerTexture_* texture);
 
         /// <summary>
         ///  @brief      Create a new fragment program using data obtained by compiling a
@@ -694,7 +694,7 @@ namespace Impeller.Internal
         ///  @return     The fragment program if one can be created, nullptr otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerFragmentProgramNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerFragmentProgram_* ImpellerFragmentProgramNew(ImpellerMapping* data, void* data_release_user_data);
+        public static extern ImpellerFragmentProgram_* ImpellerFragmentProgramNew(ImpellerMapping* data, void* data_release_user_data);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -703,7 +703,7 @@ namespace Impeller.Internal
         ///  @param[in]  fragment_program  The fragment program.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerFragmentProgramRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerFragmentProgramRetain(ImpellerFragmentProgram_* fragment_program);
+        public static extern void ImpellerFragmentProgramRetain(ImpellerFragmentProgram_* fragment_program);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -712,7 +712,7 @@ namespace Impeller.Internal
         ///  @param[in]  fragment_program  The fragment program.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerFragmentProgramRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerFragmentProgramRelease(ImpellerFragmentProgram_* fragment_program);
+        public static extern void ImpellerFragmentProgramRelease(ImpellerFragmentProgram_* fragment_program);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -721,7 +721,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_source  The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerColorSourceRetain(ImpellerColorSource_* color_source);
+        public static extern void ImpellerColorSourceRetain(ImpellerColorSource_* color_source);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -730,7 +730,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_source  The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerColorSourceRelease(ImpellerColorSource_* color_source);
+        public static extern void ImpellerColorSourceRelease(ImpellerColorSource_* color_source);
 
         /// <summary>
         ///  @brief      Create a color source that forms a linear gradient.
@@ -746,7 +746,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateLinearGradientNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateLinearGradientNew(ImpellerPoint* start_point, ImpellerPoint* end_point, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateLinearGradientNew(ImpellerPoint* start_point, ImpellerPoint* end_point, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
 
         /// <summary>
         ///  @brief      Create a color source that forms a radial gradient.
@@ -762,7 +762,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateRadialGradientNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateRadialGradientNew(ImpellerPoint* center, float radius, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateRadialGradientNew(ImpellerPoint* center, float radius, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
 
         /// <summary>
         ///  @brief      Create a color source that forms a conical gradient.
@@ -780,7 +780,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateConicalGradientNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateConicalGradientNew(ImpellerPoint* start_center, float start_radius, ImpellerPoint* end_center, float end_radius, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateConicalGradientNew(ImpellerPoint* start_center, float start_radius, ImpellerPoint* end_center, float end_radius, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
 
         /// <summary>
         ///  @brief      Create a color source that forms a sweep gradient.
@@ -797,7 +797,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateSweepGradientNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateSweepGradientNew(ImpellerPoint* center, float start, float end, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateSweepGradientNew(ImpellerPoint* center, float start, float end, uint stop_count, ImpellerColor* colors, float* stops, uint tile_mode, ImpellerMatrix* transformation);
 
         /// <summary>
         ///  @brief      Create a color source that samples from an image.
@@ -811,7 +811,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateImageNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateImageNew(ImpellerTexture_* image, uint horizontal_tile_mode, uint vertical_tile_mode, uint sampling, ImpellerMatrix* transformation);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateImageNew(ImpellerTexture_* image, uint horizontal_tile_mode, uint vertical_tile_mode, uint sampling, ImpellerMatrix* transformation);
 
         /// <summary>
         ///  @brief      Create a color source whose pixels are shaded by a fragment
@@ -829,7 +829,7 @@ namespace Impeller.Internal
         ///  @return     The color source.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorSourceCreateFragmentProgramNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorSource_* ImpellerColorSourceCreateFragmentProgramNew(ImpellerContext_* context, ImpellerFragmentProgram_* fragment_program, ImpellerTexture_** samplers, nuint samplers_count, byte* data, nuint data_bytes_length);
+        public static extern ImpellerColorSource_* ImpellerColorSourceCreateFragmentProgramNew(ImpellerContext_* context, ImpellerFragmentProgram_* fragment_program, ImpellerTexture_** samplers, nuint samplers_count, byte* data, nuint data_bytes_length);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -838,7 +838,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_filter  The color filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorFilterRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerColorFilterRetain(ImpellerColorFilter_* color_filter);
+        public static extern void ImpellerColorFilterRetain(ImpellerColorFilter_* color_filter);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -847,7 +847,7 @@ namespace Impeller.Internal
         ///  @param[in]  color_filter  The color filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorFilterRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerColorFilterRelease(ImpellerColorFilter_* color_filter);
+        public static extern void ImpellerColorFilterRelease(ImpellerColorFilter_* color_filter);
 
         /// <summary>
         ///  @brief      Create a color filter that performs blending of pixel values
@@ -859,7 +859,7 @@ namespace Impeller.Internal
         ///  @return     The color filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorFilterCreateBlendNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorFilter_* ImpellerColorFilterCreateBlendNew(ImpellerColor* color, uint blend_mode);
+        public static extern ImpellerColorFilter_* ImpellerColorFilterCreateBlendNew(ImpellerColor* color, uint blend_mode);
 
         /// <summary>
         ///  @brief      Create a color filter that transforms pixel color values
@@ -870,7 +870,7 @@ namespace Impeller.Internal
         ///  @return     The color filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerColorFilterCreateColorMatrixNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerColorFilter_* ImpellerColorFilterCreateColorMatrixNew(ImpellerColorMatrix* color_matrix);
+        public static extern ImpellerColorFilter_* ImpellerColorFilterCreateColorMatrixNew(ImpellerColorMatrix* color_matrix);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -879,7 +879,7 @@ namespace Impeller.Internal
         ///  @param[in]  mask_filter  The mask filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerMaskFilterRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerMaskFilterRetain(ImpellerMaskFilter_* mask_filter);
+        public static extern void ImpellerMaskFilterRetain(ImpellerMaskFilter_* mask_filter);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -888,7 +888,7 @@ namespace Impeller.Internal
         ///  @param[in]  mask_filter  The mask filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerMaskFilterRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerMaskFilterRelease(ImpellerMaskFilter_* mask_filter);
+        public static extern void ImpellerMaskFilterRelease(ImpellerMaskFilter_* mask_filter);
 
         /// <summary>
         ///  @brief      Create a mask filter that blurs contents in the masked shape.
@@ -899,7 +899,7 @@ namespace Impeller.Internal
         ///  @return     The mask filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerMaskFilterCreateBlurNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerMaskFilter_* ImpellerMaskFilterCreateBlurNew(uint style, float sigma);
+        public static extern ImpellerMaskFilter_* ImpellerMaskFilterCreateBlurNew(uint style, float sigma);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -908,7 +908,7 @@ namespace Impeller.Internal
         ///  @param[in]  image_filter  The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerImageFilterRetain(ImpellerImageFilter_* image_filter);
+        public static extern void ImpellerImageFilterRetain(ImpellerImageFilter_* image_filter);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -917,7 +917,7 @@ namespace Impeller.Internal
         ///  @param[in]  image_filter  The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerImageFilterRelease(ImpellerImageFilter_* image_filter);
+        public static extern void ImpellerImageFilterRelease(ImpellerImageFilter_* image_filter);
 
         /// <summary>
         ///  @brief      Creates an image filter that applies a Gaussian blur.
@@ -933,7 +933,7 @@ namespace Impeller.Internal
         ///  @return     The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateBlurNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateBlurNew(float x_sigma, float y_sigma, uint tile_mode);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateBlurNew(float x_sigma, float y_sigma, uint tile_mode);
 
         /// <summary>
         ///  @brief      Creates an image filter that enhances the per-channel pixel
@@ -945,7 +945,7 @@ namespace Impeller.Internal
         ///  @return     The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateDilateNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateDilateNew(float x_radius, float y_radius);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateDilateNew(float x_radius, float y_radius);
 
         /// <summary>
         ///  @brief      Creates an image filter that dampens the per-channel pixel
@@ -957,7 +957,7 @@ namespace Impeller.Internal
         ///  @return     The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateErodeNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateErodeNew(float x_radius, float y_radius);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateErodeNew(float x_radius, float y_radius);
 
         /// <summary>
         ///  @brief      Creates an image filter that applies a transformation matrix to
@@ -969,7 +969,7 @@ namespace Impeller.Internal
         ///  @return     The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateMatrixNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateMatrixNew(ImpellerMatrix* matrix, uint sampling);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateMatrixNew(ImpellerMatrix* matrix, uint sampling);
 
         /// <summary>
         ///  @brief      Create an image filter where each pixel is shaded by a fragment
@@ -987,7 +987,7 @@ namespace Impeller.Internal
         ///  @return     The image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateFragmentProgramNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateFragmentProgramNew(ImpellerContext_* context, ImpellerFragmentProgram_* fragment_program, ImpellerTexture_** samplers, nuint samplers_count, byte* data, nuint data_bytes_length);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateFragmentProgramNew(ImpellerContext_* context, ImpellerFragmentProgram_* fragment_program, ImpellerTexture_** samplers, nuint samplers_count, byte* data, nuint data_bytes_length);
 
         /// <summary>
         ///  @brief      Creates a composed filter that when applied is identical to
@@ -1003,7 +1003,7 @@ namespace Impeller.Internal
         ///  @return     The combined image filter.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerImageFilterCreateComposeNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerImageFilter_* ImpellerImageFilterCreateComposeNew(ImpellerImageFilter_* outer, ImpellerImageFilter_* inner);
+        public static extern ImpellerImageFilter_* ImpellerImageFilterCreateComposeNew(ImpellerImageFilter_* outer, ImpellerImageFilter_* inner);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1012,7 +1012,7 @@ namespace Impeller.Internal
         ///  @param[in]  display_list  The display list.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListRetain(ImpellerDisplayList_* display_list);
+        public static extern void ImpellerDisplayListRetain(ImpellerDisplayList_* display_list);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1021,7 +1021,7 @@ namespace Impeller.Internal
         ///  @param[in]  display_list  The display list.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListRelease(ImpellerDisplayList_* display_list);
+        public static extern void ImpellerDisplayListRelease(ImpellerDisplayList_* display_list);
 
         /// <summary>
         ///  @brief      Create a new display list builder.
@@ -1035,7 +1035,7 @@ namespace Impeller.Internal
         ///  @return     The display list builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerDisplayListBuilder_* ImpellerDisplayListBuilderNew(ImpellerRect* cull_rect);
+        public static extern ImpellerDisplayListBuilder_* ImpellerDisplayListBuilderNew(ImpellerRect* cull_rect);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1044,7 +1044,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The display list builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderRetain(ImpellerDisplayListBuilder_* builder);
+        public static extern void ImpellerDisplayListBuilderRetain(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1053,7 +1053,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The display list builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderRelease(ImpellerDisplayListBuilder_* builder);
+        public static extern void ImpellerDisplayListBuilderRelease(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Create a new display list using the rendering intent already
@@ -1064,7 +1064,7 @@ namespace Impeller.Internal
         ///  @return     The display list.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderCreateDisplayListNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerDisplayList_* ImpellerDisplayListBuilderCreateDisplayListNew(ImpellerDisplayListBuilder_* builder);
+        public static extern ImpellerDisplayList_* ImpellerDisplayListBuilderCreateDisplayListNew(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Stashes the current transformation and clip state onto a save
@@ -1073,7 +1073,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderSave", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderSave(ImpellerDisplayListBuilder_* builder);
+        public static extern void ImpellerDisplayListBuilderSave(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Stashes the current transformation and clip state onto a save
@@ -1090,7 +1090,7 @@ namespace Impeller.Internal
         ///  @param[in]  backdrop  The backdrop.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderSaveLayer", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderSaveLayer(ImpellerDisplayListBuilder_* builder, ImpellerRect* bounds, ImpellerPaint_* paint, ImpellerImageFilter_* backdrop);
+        public static extern void ImpellerDisplayListBuilderSaveLayer(ImpellerDisplayListBuilder_* builder, ImpellerRect* bounds, ImpellerPaint_* paint, ImpellerImageFilter_* backdrop);
 
         /// <summary>
         ///  @brief      Pops the last entry pushed onto the save stack using a call to
@@ -1100,7 +1100,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderRestore", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderRestore(ImpellerDisplayListBuilder_* builder);
+        public static extern void ImpellerDisplayListBuilderRestore(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Apply a scale to the transformation matrix currently on top of
@@ -1111,7 +1111,7 @@ namespace Impeller.Internal
         ///  @param[in]  y_scale  The y scale.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderScale", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderScale(ImpellerDisplayListBuilder_* builder, float x_scale, float y_scale);
+        public static extern void ImpellerDisplayListBuilderScale(ImpellerDisplayListBuilder_* builder, float x_scale, float y_scale);
 
         /// <summary>
         ///  @brief      Apply a clockwise rotation to the transformation matrix
@@ -1121,7 +1121,7 @@ namespace Impeller.Internal
         ///  @param[in]  angle_degrees  The angle in degrees.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderRotate", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderRotate(ImpellerDisplayListBuilder_* builder, float angle_degrees);
+        public static extern void ImpellerDisplayListBuilderRotate(ImpellerDisplayListBuilder_* builder, float angle_degrees);
 
         /// <summary>
         ///  @brief      Apply a translation to the transformation matrix currently on
@@ -1132,7 +1132,7 @@ namespace Impeller.Internal
         ///  @param[in]  y_translation  The y translation.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderTranslate", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderTranslate(ImpellerDisplayListBuilder_* builder, float x_translation, float y_translation);
+        public static extern void ImpellerDisplayListBuilderTranslate(ImpellerDisplayListBuilder_* builder, float x_translation, float y_translation);
 
         /// <summary>
         ///  @brief      Appends the the provided transformation to the transformation
@@ -1142,7 +1142,7 @@ namespace Impeller.Internal
         ///  @param[in]  transform  The transform to append.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderTransform", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* transform);
+        public static extern void ImpellerDisplayListBuilderTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* transform);
 
         /// <summary>
         ///  @brief      Clear the transformation on top of the save stack and replace it
@@ -1152,7 +1152,7 @@ namespace Impeller.Internal
         ///  @param[in]  transform  The new transform.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderSetTransform", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderSetTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* transform);
+        public static extern void ImpellerDisplayListBuilderSetTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* transform);
 
         /// <summary>
         ///  @brief      Get the transformation currently built up on the top of the
@@ -1162,7 +1162,7 @@ namespace Impeller.Internal
         ///  @param[out] out_transform  The transform.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderGetTransform", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderGetTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* out_transform);
+        public static extern void ImpellerDisplayListBuilderGetTransform(ImpellerDisplayListBuilder_* builder, ImpellerMatrix* out_transform);
 
         /// <summary>
         ///  @brief      Reset the transformation on top of the transformation stack to
@@ -1171,7 +1171,7 @@ namespace Impeller.Internal
         ///  @param[in]  builder  The builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderResetTransform", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderResetTransform(ImpellerDisplayListBuilder_* builder);
+        public static extern void ImpellerDisplayListBuilderResetTransform(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Get the current size of the save stack.
@@ -1181,7 +1181,7 @@ namespace Impeller.Internal
         ///  @return     The save stack size.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderGetSaveCount", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern uint ImpellerDisplayListBuilderGetSaveCount(ImpellerDisplayListBuilder_* builder);
+        public static extern uint ImpellerDisplayListBuilderGetSaveCount(ImpellerDisplayListBuilder_* builder);
 
         /// <summary>
         ///  @brief      Effectively calls ImpellerDisplayListBuilderRestore till the
@@ -1191,7 +1191,7 @@ namespace Impeller.Internal
         ///  @param[in]  count    The count.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderRestoreToCount", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderRestoreToCount(ImpellerDisplayListBuilder_* builder, uint count);
+        public static extern void ImpellerDisplayListBuilderRestoreToCount(ImpellerDisplayListBuilder_* builder, uint count);
 
         /// <summary>
         ///  @brief      Reduces the clip region to the intersection of the current clip
@@ -1202,7 +1202,7 @@ namespace Impeller.Internal
         ///  @param[in]  op       The operation.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderClipRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderClipRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, uint op);
+        public static extern void ImpellerDisplayListBuilderClipRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, uint op);
 
         /// <summary>
         ///  @brief      Reduces the clip region to the intersection of the current clip
@@ -1213,7 +1213,7 @@ namespace Impeller.Internal
         ///  @param[in]  op           The operation.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderClipOval", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderClipOval(ImpellerDisplayListBuilder_* builder, ImpellerRect* oval_bounds, uint op);
+        public static extern void ImpellerDisplayListBuilderClipOval(ImpellerDisplayListBuilder_* builder, ImpellerRect* oval_bounds, uint op);
 
         /// <summary>
         ///  @brief      Reduces the clip region to the intersection of the current clip
@@ -1226,7 +1226,7 @@ namespace Impeller.Internal
         ///  @param[in]  op       The operation.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderClipRoundedRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderClipRoundedRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* radii, uint op);
+        public static extern void ImpellerDisplayListBuilderClipRoundedRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* radii, uint op);
 
         /// <summary>
         ///  @brief      Reduces the clip region to the intersection of the current clip
@@ -1237,7 +1237,7 @@ namespace Impeller.Internal
         ///  @param[in]  op       The operation.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderClipPath", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderClipPath(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, uint op);
+        public static extern void ImpellerDisplayListBuilderClipPath(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, uint op);
 
         /// <summary>
         ///  @brief      Fills the current clip with the specified paint.
@@ -1246,7 +1246,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint    The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawPaint", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawPaint(ImpellerDisplayListBuilder_* builder, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawPaint(ImpellerDisplayListBuilder_* builder, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws a line segment.
@@ -1257,7 +1257,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint    The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawLine", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawLine(ImpellerDisplayListBuilder_* builder, ImpellerPoint* from, ImpellerPoint* to, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawLine(ImpellerDisplayListBuilder_* builder, ImpellerPoint* from, ImpellerPoint* to, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws a dash line segment.
@@ -1270,7 +1270,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint       The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawDashedLine", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawDashedLine(ImpellerDisplayListBuilder_* builder, ImpellerPoint* from, ImpellerPoint* to, float on_length, float off_length, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawDashedLine(ImpellerDisplayListBuilder_* builder, ImpellerPoint* from, ImpellerPoint* to, float on_length, float off_length, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws a rectangle.
@@ -1280,7 +1280,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint    The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws an oval.
@@ -1290,7 +1290,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint        The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawOval", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawOval(ImpellerDisplayListBuilder_* builder, ImpellerRect* oval_bounds, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawOval(ImpellerDisplayListBuilder_* builder, ImpellerRect* oval_bounds, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws a rounded rect.
@@ -1301,7 +1301,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint    The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawRoundedRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawRoundedRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* radii, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawRoundedRect(ImpellerDisplayListBuilder_* builder, ImpellerRect* rect, ImpellerRoundingRadii* radii, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws a shape that is the different between the specified
@@ -1315,7 +1315,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint        The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawRoundedRectDifference", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawRoundedRectDifference(ImpellerDisplayListBuilder_* builder, ImpellerRect* outer_rect, ImpellerRoundingRadii* outer_radii, ImpellerRect* inner_rect, ImpellerRoundingRadii* inner_radii, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawRoundedRectDifference(ImpellerDisplayListBuilder_* builder, ImpellerRect* outer_rect, ImpellerRoundingRadii* outer_radii, ImpellerRect* inner_rect, ImpellerRoundingRadii* inner_radii, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draws the specified shape.
@@ -1325,7 +1325,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint    The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawPath", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawPath(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawPath(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Flattens the contents of another display list into the one
@@ -1336,7 +1336,7 @@ namespace Impeller.Internal
         ///  @param[in]  opacity       The opacity.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawDisplayList", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawDisplayList(ImpellerDisplayListBuilder_* builder, ImpellerDisplayList_* display_list, float opacity);
+        public static extern void ImpellerDisplayListBuilderDrawDisplayList(ImpellerDisplayListBuilder_* builder, ImpellerDisplayList_* display_list, float opacity);
 
         /// <summary>
         ///  @brief      Draw a paragraph at the specified point.
@@ -1346,7 +1346,7 @@ namespace Impeller.Internal
         ///  @param[in]  point      The point.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawParagraph", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawParagraph(ImpellerDisplayListBuilder_* builder, ImpellerParagraph_* paragraph, ImpellerPoint* point);
+        public static extern void ImpellerDisplayListBuilderDrawParagraph(ImpellerDisplayListBuilder_* builder, ImpellerParagraph_* paragraph, ImpellerPoint* point);
 
         /// <summary>
         ///  @brief      Draw a shadow for a Path given a material elevation. If the
@@ -1364,7 +1364,7 @@ namespace Impeller.Internal
         ///                         The device pixel ratio.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawShadow", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawShadow(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, ImpellerColor* color, float elevation, [MarshalAs(UnmanagedType.U1)] bool occluder_is_transparent, float device_pixel_ratio);
+        public static extern void ImpellerDisplayListBuilderDrawShadow(ImpellerDisplayListBuilder_* builder, ImpellerPath_* path, ImpellerColor* color, float elevation, [MarshalAs(UnmanagedType.U1)] bool occluder_is_transparent, float device_pixel_ratio);
 
         /// <summary>
         ///  @brief      Draw a texture at the specified point.
@@ -1376,7 +1376,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint     The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawTexture", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawTexture(ImpellerDisplayListBuilder_* builder, ImpellerTexture_* texture, ImpellerPoint* point, uint sampling, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawTexture(ImpellerDisplayListBuilder_* builder, ImpellerTexture_* texture, ImpellerPoint* point, uint sampling, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Draw a portion of texture at the specified location.
@@ -1389,7 +1389,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint     The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerDisplayListBuilderDrawTextureRect", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerDisplayListBuilderDrawTextureRect(ImpellerDisplayListBuilder_* builder, ImpellerTexture_* texture, ImpellerRect* src_rect, ImpellerRect* dst_rect, uint sampling, ImpellerPaint_* paint);
+        public static extern void ImpellerDisplayListBuilderDrawTextureRect(ImpellerDisplayListBuilder_* builder, ImpellerTexture_* texture, ImpellerRect* src_rect, ImpellerRect* dst_rect, uint sampling, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Create a new typography contents.
@@ -1397,7 +1397,7 @@ namespace Impeller.Internal
         ///  @return     The typography context.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTypographyContextNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerTypographyContext_* ImpellerTypographyContextNew();
+        public static extern ImpellerTypographyContext_* ImpellerTypographyContextNew();
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1406,7 +1406,7 @@ namespace Impeller.Internal
         ///  @param[in]  context  The typography context.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTypographyContextRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerTypographyContextRetain(ImpellerTypographyContext_* context);
+        public static extern void ImpellerTypographyContextRetain(ImpellerTypographyContext_* context);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1415,7 +1415,7 @@ namespace Impeller.Internal
         ///  @param[in]  context  The typography context.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTypographyContextRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerTypographyContextRelease(ImpellerTypographyContext_* context);
+        public static extern void ImpellerTypographyContextRelease(ImpellerTypographyContext_* context);
 
         /// <summary>
         ///  @brief      Register a custom font.
@@ -1459,7 +1459,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerTypographyContextRegisterFont", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerTypographyContextRegisterFont(ImpellerTypographyContext_* context, ImpellerMapping* contents, void* contents_on_release_user_data, byte* family_name_alias);
+        public static extern bool ImpellerTypographyContextRegisterFont(ImpellerTypographyContext_* context, ImpellerMapping* contents, void* contents_on_release_user_data, byte* family_name_alias);
 
         /// <summary>
         ///  @brief      Create a new paragraph style.
@@ -1467,7 +1467,7 @@ namespace Impeller.Internal
         ///  @return     The paragraph style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerParagraphStyle_* ImpellerParagraphStyleNew();
+        public static extern ImpellerParagraphStyle_* ImpellerParagraphStyleNew();
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1476,7 +1476,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph_style  The paragraph style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleRetain(ImpellerParagraphStyle_* paragraph_style);
+        public static extern void ImpellerParagraphStyleRetain(ImpellerParagraphStyle_* paragraph_style);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1485,7 +1485,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph_style  The paragraph style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleRelease(ImpellerParagraphStyle_* paragraph_style);
+        public static extern void ImpellerParagraphStyleRelease(ImpellerParagraphStyle_* paragraph_style);
 
         /// <summary>
         ///  @brief      Set the paint used to render the text glyph contents.
@@ -1494,7 +1494,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint            The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetForeground", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetForeground(ImpellerParagraphStyle_* paragraph_style, ImpellerPaint_* paint);
+        public static extern void ImpellerParagraphStyleSetForeground(ImpellerParagraphStyle_* paragraph_style, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Set the paint used to render the background of the text glyphs.
@@ -1503,7 +1503,7 @@ namespace Impeller.Internal
         ///  @param[in]  paint            The paint.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetBackground", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetBackground(ImpellerParagraphStyle_* paragraph_style, ImpellerPaint_* paint);
+        public static extern void ImpellerParagraphStyleSetBackground(ImpellerParagraphStyle_* paragraph_style, ImpellerPaint_* paint);
 
         /// <summary>
         ///  @brief      Set the weight of the font to select when rendering glyphs.
@@ -1512,7 +1512,7 @@ namespace Impeller.Internal
         ///  @param[in]  weight           The weight.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetFontWeight", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetFontWeight(ImpellerParagraphStyle_* paragraph_style, uint weight);
+        public static extern void ImpellerParagraphStyleSetFontWeight(ImpellerParagraphStyle_* paragraph_style, uint weight);
 
         /// <summary>
         ///  @brief      Set whether the glyphs should be bolded or italicized.
@@ -1521,7 +1521,7 @@ namespace Impeller.Internal
         ///  @param[in]  style            The style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetFontStyle", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetFontStyle(ImpellerParagraphStyle_* paragraph_style, uint style);
+        public static extern void ImpellerParagraphStyleSetFontStyle(ImpellerParagraphStyle_* paragraph_style, uint style);
 
         /// <summary>
         ///  @brief      Set the font family.
@@ -1530,7 +1530,7 @@ namespace Impeller.Internal
         ///  @param[in]  family_name      The family name.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetFontFamily", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetFontFamily(ImpellerParagraphStyle_* paragraph_style, byte* family_name);
+        public static extern void ImpellerParagraphStyleSetFontFamily(ImpellerParagraphStyle_* paragraph_style, byte* family_name);
 
         /// <summary>
         ///  @brief      Set the font size.
@@ -1539,7 +1539,7 @@ namespace Impeller.Internal
         ///  @param[in]  size             The size.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetFontSize", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetFontSize(ImpellerParagraphStyle_* paragraph_style, float size);
+        public static extern void ImpellerParagraphStyleSetFontSize(ImpellerParagraphStyle_* paragraph_style, float size);
 
         /// <summary>
         ///  @brief      The height of the text as a multiple of text size.
@@ -1553,7 +1553,7 @@ namespace Impeller.Internal
         ///  @param[in]  height           The height.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetHeight", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetHeight(ImpellerParagraphStyle_* paragraph_style, float height);
+        public static extern void ImpellerParagraphStyleSetHeight(ImpellerParagraphStyle_* paragraph_style, float height);
 
         /// <summary>
         ///  @brief      Set the alignment of text within the paragraph.
@@ -1562,7 +1562,7 @@ namespace Impeller.Internal
         ///  @param[in]  align            The align.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetTextAlignment", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetTextAlignment(ImpellerParagraphStyle_* paragraph_style, uint align);
+        public static extern void ImpellerParagraphStyleSetTextAlignment(ImpellerParagraphStyle_* paragraph_style, uint align);
 
         /// <summary>
         ///  @brief      Set the directionality of the text within the paragraph.
@@ -1571,7 +1571,7 @@ namespace Impeller.Internal
         ///  @param[in]  direction        The direction.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetTextDirection", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetTextDirection(ImpellerParagraphStyle_* paragraph_style, uint direction);
+        public static extern void ImpellerParagraphStyleSetTextDirection(ImpellerParagraphStyle_* paragraph_style, uint direction);
 
         /// <summary>
         ///  @brief      Set one of more text decorations on the paragraph. Decorations
@@ -1582,7 +1582,7 @@ namespace Impeller.Internal
         ///  @param[in]  decoration              The text decoration.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetTextDecoration", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetTextDecoration(ImpellerParagraphStyle_* paragraph_style, ImpellerTextDecoration* decoration);
+        public static extern void ImpellerParagraphStyleSetTextDecoration(ImpellerParagraphStyle_* paragraph_style, ImpellerTextDecoration* decoration);
 
         /// <summary>
         ///  @brief      Set the maximum line count within the paragraph.
@@ -1591,7 +1591,7 @@ namespace Impeller.Internal
         ///  @param[in]  max_lines        The maximum lines.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetMaxLines", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetMaxLines(ImpellerParagraphStyle_* paragraph_style, uint max_lines);
+        public static extern void ImpellerParagraphStyleSetMaxLines(ImpellerParagraphStyle_* paragraph_style, uint max_lines);
 
         /// <summary>
         ///  @brief      Set the paragraph locale.
@@ -1600,7 +1600,7 @@ namespace Impeller.Internal
         ///  @param[in]  locale           The locale.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetLocale", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetLocale(ImpellerParagraphStyle_* paragraph_style, byte* locale);
+        public static extern void ImpellerParagraphStyleSetLocale(ImpellerParagraphStyle_* paragraph_style, byte* locale);
 
         /// <summary>
         ///  @brief      Set the UTF-8 string to use as the ellipsis. Pass `nullptr` to
@@ -1610,7 +1610,7 @@ namespace Impeller.Internal
         ///  @param[in]  data             The ellipsis string UTF-8 data, or null.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphStyleSetEllipsis", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphStyleSetEllipsis(ImpellerParagraphStyle_* paragraph_style, byte* ellipsis);
+        public static extern void ImpellerParagraphStyleSetEllipsis(ImpellerParagraphStyle_* paragraph_style, byte* ellipsis);
 
         /// <summary>
         ///  @brief      Create a new paragraph builder.
@@ -1620,7 +1620,7 @@ namespace Impeller.Internal
         ///  @return     The paragraph builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerParagraphBuilder_* ImpellerParagraphBuilderNew(ImpellerTypographyContext_* context);
+        public static extern ImpellerParagraphBuilder_* ImpellerParagraphBuilderNew(ImpellerTypographyContext_* context);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1629,7 +1629,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph_builder  The paragraph builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphBuilderRetain(ImpellerParagraphBuilder_* paragraph_builder);
+        public static extern void ImpellerParagraphBuilderRetain(ImpellerParagraphBuilder_* paragraph_builder);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1638,7 +1638,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph_builder  The paragraph_builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphBuilderRelease(ImpellerParagraphBuilder_* paragraph_builder);
+        public static extern void ImpellerParagraphBuilderRelease(ImpellerParagraphBuilder_* paragraph_builder);
 
         /// <summary>
         ///  @brief      Push a new paragraph style onto the paragraph style stack
@@ -1660,7 +1660,7 @@ namespace Impeller.Internal
         ///  @param[in]  style              The style.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderPushStyle", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphBuilderPushStyle(ImpellerParagraphBuilder_* paragraph_builder, ImpellerParagraphStyle_* style);
+        public static extern void ImpellerParagraphBuilderPushStyle(ImpellerParagraphBuilder_* paragraph_builder, ImpellerParagraphStyle_* style);
 
         /// <summary>
         ///  @brief      Pop a previously pushed paragraph style from the paragraph style
@@ -1669,7 +1669,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph_builder  The paragraph builder.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderPopStyle", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphBuilderPopStyle(ImpellerParagraphBuilder_* paragraph_builder);
+        public static extern void ImpellerParagraphBuilderPopStyle(ImpellerParagraphBuilder_* paragraph_builder);
 
         /// <summary>
         ///  @brief      Add UTF-8 encoded text to the paragraph. The text will be styled
@@ -1681,7 +1681,7 @@ namespace Impeller.Internal
         ///  @param[in]  length             The length.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderAddText", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphBuilderAddText(ImpellerParagraphBuilder_* paragraph_builder, byte* data, uint length);
+        public static extern void ImpellerParagraphBuilderAddText(ImpellerParagraphBuilder_* paragraph_builder, byte* data, uint length);
 
         /// <summary>
         ///  @brief      Layout and build a new paragraph using the specified width. The
@@ -1694,7 +1694,7 @@ namespace Impeller.Internal
         ///  @return     The paragraph if one can be created, NULL otherwise.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphBuilderBuildParagraphNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerParagraph_* ImpellerParagraphBuilderBuildParagraphNew(ImpellerParagraphBuilder_* paragraph_builder, float width);
+        public static extern ImpellerParagraph_* ImpellerParagraphBuilderBuildParagraphNew(ImpellerParagraphBuilder_* paragraph_builder, float width);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1703,7 +1703,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph  The paragraph.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphRetain(ImpellerParagraph_* paragraph);
+        public static extern void ImpellerParagraphRetain(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1712,7 +1712,7 @@ namespace Impeller.Internal
         ///  @param[in]  paragraph  The paragraph.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphRelease(ImpellerParagraph_* paragraph);
+        public static extern void ImpellerParagraphRelease(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @see        `ImpellerParagraphGetMinIntrinsicWidth`
@@ -1726,7 +1726,7 @@ namespace Impeller.Internal
         ///              width of the paragraph after layout.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetMaxWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetMaxWidth(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetMaxWidth(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1736,7 +1736,7 @@ namespace Impeller.Internal
         ///              they are allowed to reach.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetHeight", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetHeight(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetHeight(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1747,7 +1747,7 @@ namespace Impeller.Internal
         ///              in the paragraph.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetLongestLineWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetLongestLineWidth(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetLongestLineWidth(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @see        `ImpellerParagraphGetMaxWidth`
@@ -1759,7 +1759,7 @@ namespace Impeller.Internal
         ///              `ImpellerParagraphGetMaxWidth`.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetMinIntrinsicWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetMinIntrinsicWidth(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetMinIntrinsicWidth(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1767,7 +1767,7 @@ namespace Impeller.Internal
         ///  @return     The width of the paragraph without line breaking.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetMaxIntrinsicWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetMaxIntrinsicWidth(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetMaxIntrinsicWidth(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1777,7 +1777,7 @@ namespace Impeller.Internal
         ///              (Japanese, Korean, etc...).
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetIdeographicBaseline", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetIdeographicBaseline(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetIdeographicBaseline(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1787,7 +1787,7 @@ namespace Impeller.Internal
         ///              a-z, Greek, etc...).
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetAlphabeticBaseline", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern float ImpellerParagraphGetAlphabeticBaseline(ImpellerParagraph_* paragraph);
+        public static extern float ImpellerParagraphGetAlphabeticBaseline(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @param[in]  paragraph  The paragraph.
@@ -1796,7 +1796,7 @@ namespace Impeller.Internal
         ///              breaking.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetLineCount", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern uint ImpellerParagraphGetLineCount(ImpellerParagraph_* paragraph);
+        public static extern uint ImpellerParagraphGetLineCount(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @brief      Get the range into the UTF-16 code unit buffer that represents
@@ -1810,7 +1810,7 @@ namespace Impeller.Internal
         ///  @param[out]  code_unit_index The range.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetWordBoundary", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerParagraphGetWordBoundary(ImpellerParagraph_* paragraph, nuint code_unit_index, ImpellerRange* out_range);
+        public static extern void ImpellerParagraphGetWordBoundary(ImpellerParagraph_* paragraph, nuint code_unit_index, ImpellerRange* out_range);
 
         /// <summary>
         ///  @brief      Get the line metrics of this laid out paragraph. Calculating the
@@ -1823,7 +1823,7 @@ namespace Impeller.Internal
         ///  @return     The line metrics.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphGetLineMetrics", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerLineMetrics_* ImpellerParagraphGetLineMetrics(ImpellerParagraph_* paragraph);
+        public static extern ImpellerLineMetrics_* ImpellerParagraphGetLineMetrics(ImpellerParagraph_* paragraph);
 
         /// <summary>
         ///  @brief      Create a new instance of glyph info that can be queried for
@@ -1836,7 +1836,7 @@ namespace Impeller.Internal
         ///  @return     The glyph information.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphCreateGlyphInfoAtCodeUnitIndexNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerGlyphInfo_* ImpellerParagraphCreateGlyphInfoAtCodeUnitIndexNew(ImpellerParagraph_* paragraph, nuint code_unit_index);
+        public static extern ImpellerGlyphInfo_* ImpellerParagraphCreateGlyphInfoAtCodeUnitIndexNew(ImpellerParagraph_* paragraph, nuint code_unit_index);
 
         /// <summary>
         ///  @brief      Create a new instance of glyph info that can be queried for
@@ -1851,7 +1851,7 @@ namespace Impeller.Internal
         ///  @return     The glyph information.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerParagraphCreateGlyphInfoAtParagraphCoordinatesNew", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern ImpellerGlyphInfo_* ImpellerParagraphCreateGlyphInfoAtParagraphCoordinatesNew(ImpellerParagraph_* paragraph, double x, double y);
+        public static extern ImpellerGlyphInfo_* ImpellerParagraphCreateGlyphInfoAtParagraphCoordinatesNew(ImpellerParagraph_* paragraph, double x, double y);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -1860,7 +1860,7 @@ namespace Impeller.Internal
         ///  @param[in]  line_metrics  The line metrics.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerLineMetricsRetain(ImpellerLineMetrics_* line_metrics);
+        public static extern void ImpellerLineMetricsRetain(ImpellerLineMetrics_* line_metrics);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -1869,7 +1869,7 @@ namespace Impeller.Internal
         ///  @param[in]  line_metrics  The line metrics.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerLineMetricsRelease(ImpellerLineMetrics_* line_metrics);
+        public static extern void ImpellerLineMetricsRelease(ImpellerLineMetrics_* line_metrics);
 
         /// <summary>
         ///  @brief      The rise from the baseline as calculated from the font and style
@@ -1881,7 +1881,7 @@ namespace Impeller.Internal
         ///  @return     The unscaled ascent.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetUnscaledAscent", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetUnscaledAscent(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetUnscaledAscent(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      The rise from the baseline as calculated from the font and style
@@ -1893,7 +1893,7 @@ namespace Impeller.Internal
         ///  @return     The ascent.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetAscent", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetAscent(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetAscent(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      The drop from the baseline as calculated from the font and style
@@ -1905,7 +1905,7 @@ namespace Impeller.Internal
         ///  @return     The descent.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetDescent", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetDescent(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetDescent(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      The y coordinate of the baseline for this line from the top of
@@ -1917,7 +1917,7 @@ namespace Impeller.Internal
         ///  @return     The baseline.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetBaseline", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetBaseline(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetBaseline(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Used to determine if this line ends with an explicit line break
@@ -1930,7 +1930,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsIsHardbreak", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerLineMetricsIsHardbreak(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern bool ImpellerLineMetricsIsHardbreak(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Width of the line from the left edge of the leftmost glyph to
@@ -1942,7 +1942,7 @@ namespace Impeller.Internal
         ///  @return     The width.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetWidth", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetWidth(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetWidth(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Total height of the line from the top edge to the bottom edge.
@@ -1953,7 +1953,7 @@ namespace Impeller.Internal
         ///  @return     The height.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetHeight", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetHeight(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetHeight(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      The x coordinate of left edge of the line.
@@ -1964,7 +1964,7 @@ namespace Impeller.Internal
         ///  @return     The left edge coordinate.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetLeft", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern double ImpellerLineMetricsGetLeft(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern double ImpellerLineMetricsGetLeft(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Fetch the start index in the buffer of UTF-16 code units used to
@@ -1976,7 +1976,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units start index.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetCodeUnitStartIndex", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerLineMetricsGetCodeUnitStartIndex(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern nuint ImpellerLineMetricsGetCodeUnitStartIndex(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Fetch the end index in the buffer of UTF-16 code units used to
@@ -1988,7 +1988,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units end index.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetCodeUnitEndIndex", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerLineMetricsGetCodeUnitEndIndex(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern nuint ImpellerLineMetricsGetCodeUnitEndIndex(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Fetch the end index (excluding whitespace) in the buffer of
@@ -2000,7 +2000,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units end index excluding whitespace.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetCodeUnitEndIndexExcludingWhitespace", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerLineMetricsGetCodeUnitEndIndexExcludingWhitespace(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern nuint ImpellerLineMetricsGetCodeUnitEndIndexExcludingWhitespace(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Fetch the end index (including newlines) in the buffer of UTF-16
@@ -2012,7 +2012,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units end index including newlines.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerLineMetricsGetCodeUnitEndIndexIncludingNewline", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerLineMetricsGetCodeUnitEndIndexIncludingNewline(ImpellerLineMetrics_* metrics, nuint line);
+        public static extern nuint ImpellerLineMetricsGetCodeUnitEndIndexIncludingNewline(ImpellerLineMetrics_* metrics, nuint line);
 
         /// <summary>
         ///  @brief      Retain a strong reference to the object. The object can be NULL
@@ -2021,7 +2021,7 @@ namespace Impeller.Internal
         ///  @param[in]  glyph_info  The glyph information.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoRetain", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerGlyphInfoRetain(ImpellerGlyphInfo_* glyph_info);
+        public static extern void ImpellerGlyphInfoRetain(ImpellerGlyphInfo_* glyph_info);
 
         /// <summary>
         ///  @brief      Release a previously retained reference to the object. The
@@ -2030,7 +2030,7 @@ namespace Impeller.Internal
         ///  @param[in]  glyph_info  The glyph information.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoRelease", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerGlyphInfoRelease(ImpellerGlyphInfo_* glyph_info);
+        public static extern void ImpellerGlyphInfoRelease(ImpellerGlyphInfo_* glyph_info);
 
         /// <summary>
         ///  @brief      Fetch the start index in the buffer of UTF-16 code units used to
@@ -2041,7 +2041,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units start index.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeBegin", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeBegin(ImpellerGlyphInfo_* glyph_info);
+        public static extern nuint ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeBegin(ImpellerGlyphInfo_* glyph_info);
 
         /// <summary>
         ///  @brief      Fetch the end index in the buffer of UTF-16 code units used to
@@ -2052,7 +2052,7 @@ namespace Impeller.Internal
         ///  @return     The UTF-16 code units end index.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeEnd", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern nuint ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeEnd(ImpellerGlyphInfo_* glyph_info);
+        public static extern nuint ImpellerGlyphInfoGetGraphemeClusterCodeUnitRangeEnd(ImpellerGlyphInfo_* glyph_info);
 
         /// <summary>
         ///  @brief      Fetch the bounds of the grapheme cluster for the glyph in the
@@ -2062,7 +2062,7 @@ namespace Impeller.Internal
         ///  @param[out] out_bounds  The grapheme cluster bounds.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoGetGraphemeClusterBounds", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern void ImpellerGlyphInfoGetGraphemeClusterBounds(ImpellerGlyphInfo_* glyph_info, ImpellerRect* out_bounds);
+        public static extern void ImpellerGlyphInfoGetGraphemeClusterBounds(ImpellerGlyphInfo_* glyph_info, ImpellerRect* out_bounds);
 
         /// <summary>
         ///  @param[in]  glyph_info  The glyph information.
@@ -2071,7 +2071,7 @@ namespace Impeller.Internal
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoIsEllipsis", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         [return: MarshalAs(UnmanagedType.U1)]
-        internal static extern bool ImpellerGlyphInfoIsEllipsis(ImpellerGlyphInfo_* glyph_info);
+        public static extern bool ImpellerGlyphInfoIsEllipsis(ImpellerGlyphInfo_* glyph_info);
 
         /// <summary>
         ///  @param[in]  glyph_info  The glyph information.
@@ -2079,133 +2079,133 @@ namespace Impeller.Internal
         ///  @return     The direction of the run that contains the glyph.
         /// </summary>
         [DllImport(__DllName, EntryPoint = "ImpellerGlyphInfoGetTextDirection", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-        internal static extern uint ImpellerGlyphInfoGetTextDirection(ImpellerGlyphInfo_* glyph_info);
+        public static extern uint ImpellerGlyphInfoGetTextDirection(ImpellerGlyphInfo_* glyph_info);
 
 
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerContext_
+    public unsafe partial struct ImpellerContext_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerDisplayList_
+    public unsafe partial struct ImpellerDisplayList_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerDisplayListBuilder_
+    public unsafe partial struct ImpellerDisplayListBuilder_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerPaint_
+    public unsafe partial struct ImpellerPaint_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerColorFilter_
+    public unsafe partial struct ImpellerColorFilter_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerColorSource_
+    public unsafe partial struct ImpellerColorSource_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerImageFilter_
+    public unsafe partial struct ImpellerImageFilter_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerMaskFilter_
+    public unsafe partial struct ImpellerMaskFilter_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerTypographyContext_
+    public unsafe partial struct ImpellerTypographyContext_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerParagraph_
+    public unsafe partial struct ImpellerParagraph_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerParagraphBuilder_
+    public unsafe partial struct ImpellerParagraphBuilder_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerParagraphStyle_
+    public unsafe partial struct ImpellerParagraphStyle_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerLineMetrics_
+    public unsafe partial struct ImpellerLineMetrics_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerGlyphInfo_
+    public unsafe partial struct ImpellerGlyphInfo_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerPath_
+    public unsafe partial struct ImpellerPath_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerPathBuilder_
+    public unsafe partial struct ImpellerPathBuilder_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerSurface_
+    public unsafe partial struct ImpellerSurface_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerTexture_
+    public unsafe partial struct ImpellerTexture_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerVulkanSwapchain_
+    public unsafe partial struct ImpellerVulkanSwapchain_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerFragmentProgram_
+    public unsafe partial struct ImpellerFragmentProgram_
     {
         public fixed byte _unused[1];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerRect
+    public unsafe partial struct ImpellerRect
     {
         public float x;
         public float y;
@@ -2214,21 +2214,21 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerPoint
+    public unsafe partial struct ImpellerPoint
     {
         public float x;
         public float y;
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerISize
+    public unsafe partial struct ImpellerISize
     {
         public long width;
         public long height;
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerRange
+    public unsafe partial struct ImpellerRange
     {
         public ulong start;
         public ulong end;
@@ -2245,7 +2245,7 @@ namespace Impeller.Internal
     ///  ```
     /// </summary>
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerMatrix
+    public unsafe partial struct ImpellerMatrix
     {
         public fixed float m[16];
     }
@@ -2309,13 +2309,13 @@ namespace Impeller.Internal
     ///  @see      ImpellerColorFilter
     /// </summary>
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerColorMatrix
+    public unsafe partial struct ImpellerColorMatrix
     {
         public fixed float m[20];
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerRoundingRadii
+    public unsafe partial struct ImpellerRoundingRadii
     {
         public ImpellerPoint top_left;
         public ImpellerPoint bottom_left;
@@ -2324,7 +2324,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerColor
+    public unsafe partial struct ImpellerColor
     {
         public float red;
         public float green;
@@ -2334,7 +2334,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerTextureDescriptor
+    public unsafe partial struct ImpellerTextureDescriptor
     {
         public uint pixel_format;
         public ImpellerISize size;
@@ -2342,7 +2342,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerMapping
+    public unsafe partial struct ImpellerMapping
     {
         public byte* data;
         public ulong length;
@@ -2350,7 +2350,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerContextVulkanSettings
+    public unsafe partial struct ImpellerContextVulkanSettings
     {
         public void* user_data;
         public delegate* unmanaged[Cdecl]<void*, byte*, void*, void*> proc_address_callback;
@@ -2358,7 +2358,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerContextVulkanInfo
+    public unsafe partial struct ImpellerContextVulkanInfo
     {
         public void* vk_instance;
         public void* vk_physical_device;
@@ -2368,7 +2368,7 @@ namespace Impeller.Internal
     }
 
     [StructLayout(LayoutKind.Sequential)]
-    internal unsafe partial struct ImpellerTextDecoration
+    public unsafe partial struct ImpellerTextDecoration
     {
         /// <summary>
         ///  A mask of `ImpellerTextDecorationType`s to enable.
