@@ -445,6 +445,67 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
     }
 
     /// <summary>
+    /// Appends the provided transformation matrix to the transformation already on the save stack.
+    /// </summary>
+    /// <param name="matrix">The transformation matrix to append.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="matrix"/> is null.</exception>
+    public void Transform(Matrix matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        unsafe
+        {
+            fixed (float* matrixPtr = matrix.M)
+            {
+                NativeMethods.ImpellerDisplayListBuilderTransform(
+                    (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                    (ImpellerMatrix*)matrixPtr);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Clears the transformation on top of the save stack and replaces it with a new value.
+    /// </summary>
+    /// <param name="matrix">The new transformation matrix.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="matrix"/> is null.</exception>
+    public void SetTransform(Matrix matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        unsafe
+        {
+            fixed (float* matrixPtr = matrix.M)
+            {
+                NativeMethods.ImpellerDisplayListBuilderSetTransform(
+                    (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                    (ImpellerMatrix*)matrixPtr);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the transformation currently built up on the top of the save stack.
+    /// </summary>
+    /// <returns>The current transformation matrix.</returns>
+    public Matrix GetTransform()
+    {
+        var matrixArray = new float[16];
+
+        unsafe
+        {
+            fixed (float* matrixPtr = matrixArray)
+            {
+                NativeMethods.ImpellerDisplayListBuilderGetTransform(
+                    (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                    (ImpellerMatrix*)matrixPtr);
+            }
+        }
+
+        return new Matrix(matrixArray);
+    }
+
+    /// <summary>
     /// Resets the transformation on top of the transformation stack to identity.
     /// </summary>
     public void ResetTransform()
