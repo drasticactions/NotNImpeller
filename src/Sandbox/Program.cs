@@ -99,8 +99,7 @@ unsafe
                 paint.SetDrawStyle(DrawStyle.Fill);
                 builder.DrawPaint(paint);
 
-                paint.SetColor(Impeller.Color.Red);
-                builder.DrawRect(new Rect(100, 100, 200, 150), paint);
+                // PUT SANDBOX DRAWING CODE HERE
 
                 using var displayList = builder.CreateDisplayList();
 

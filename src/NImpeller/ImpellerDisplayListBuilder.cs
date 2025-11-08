@@ -1,3 +1,7 @@
+// <copyright file="ImpellerDisplayListBuilder.cs" company="Drastic Actions">
+// Copyright (c) Drastic Actions. All rights reserved.
+// </copyright>
+
 using Impeller.Internal;
 
 namespace Impeller;
@@ -115,6 +119,67 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
     }
 
     /// <summary>
+    /// Draws a line from one point to another.
+    /// </summary>
+    /// <param name="from">The starting point.</param>
+    /// <param name="to">The ending point.</param>
+    /// <param name="paint">The paint to use for stroking.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="paint"/> is null.</exception>
+    public void DrawLine(Point from, Point to, ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(paint);
+
+        unsafe
+        {
+            ImpellerPoint nativeFrom = new() { x = from.X, y = from.Y };
+            ImpellerPoint nativeTo = new() { x = to.X, y = to.Y };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawLine(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeFrom,
+                &nativeTo,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Draws a line with a dash pattern.
+    /// </summary>
+    /// <param name="from">The starting point of the line.</param>
+    /// <param name="to">The ending point of the line.</param>
+    /// <param name="onLength">The length of each dash segment.</param>
+    /// <param name="offLength">The length of each gap between dashes.</param>
+    /// <param name="paint">The paint to use for drawing.</param>
+    public void DrawDashedLine(Point from, Point to, float onLength, float offLength, ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(paint);
+
+        if (onLength <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(onLength), "On length must be positive");
+        }
+
+        if (offLength <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(offLength), "Off length must be positive");
+        }
+
+        unsafe
+        {
+            ImpellerPoint nativeFrom = new() { x = from.X, y = from.Y };
+            ImpellerPoint nativeTo = new() { x = to.X, y = to.Y };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawDashedLine(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeFrom,
+                &nativeTo,
+                onLength,
+                offLength,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
     /// Draws a rectangle.
     /// </summary>
     /// <param name="rect">The rectangle to draw.</param>
@@ -137,6 +202,99 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
             NativeMethods.ImpellerDisplayListBuilderDrawRect(
                 (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
                 &nativeRect,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Draws a rectangle with rounded corners.
+    /// </summary>
+    /// <param name="rect">The rectangle bounds.</param>
+    /// <param name="radii">The corner radii.</param>
+    /// <param name="paint">The paint to use for drawing.</param>
+    public void DrawRoundedRect(Rect rect, RoundingRadii radii, ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(paint);
+
+        unsafe
+        {
+            ImpellerRect nativeRect = new()
+            {
+                x = rect.X,
+                y = rect.Y,
+                width = rect.Width,
+                height = rect.Height,
+            };
+
+            // Native struct has different field order: top_left, bottom_left, top_right, bottom_right
+            ImpellerRoundingRadii nativeRadii = new()
+            {
+                top_left = new ImpellerPoint { x = radii.TopLeft.X, y = radii.TopLeft.Y },
+                bottom_left = new ImpellerPoint { x = radii.BottomLeft.X, y = radii.BottomLeft.Y },
+                top_right = new ImpellerPoint { x = radii.TopRight.X, y = radii.TopRight.Y },
+                bottom_right = new ImpellerPoint { x = radii.BottomRight.X, y = radii.BottomRight.Y },
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawRoundedRect(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeRect,
+                &nativeRadii,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Draws the difference between two rounded rectangles (creates a donut or frame shape).
+    /// </summary>
+    /// <param name="outerRect">The outer rectangle bounds.</param>
+    /// <param name="outerRadii">The outer corner radii.</param>
+    /// <param name="innerRect">The inner rectangle bounds.</param>
+    /// <param name="innerRadii">The inner corner radii.</param>
+    /// <param name="paint">The paint to use for drawing.</param>
+    public void DrawRoundedRectDifference(Rect outerRect, RoundingRadii outerRadii, Rect innerRect, RoundingRadii innerRadii, ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(paint);
+
+        unsafe
+        {
+            ImpellerRect nativeOuterRect = new()
+            {
+                x = outerRect.X,
+                y = outerRect.Y,
+                width = outerRect.Width,
+                height = outerRect.Height,
+            };
+
+            ImpellerRoundingRadii nativeOuterRadii = new()
+            {
+                top_left = new ImpellerPoint { x = outerRadii.TopLeft.X, y = outerRadii.TopLeft.Y },
+                bottom_left = new ImpellerPoint { x = outerRadii.BottomLeft.X, y = outerRadii.BottomLeft.Y },
+                top_right = new ImpellerPoint { x = outerRadii.TopRight.X, y = outerRadii.TopRight.Y },
+                bottom_right = new ImpellerPoint { x = outerRadii.BottomRight.X, y = outerRadii.BottomRight.Y },
+            };
+
+            ImpellerRect nativeInnerRect = new()
+            {
+                x = innerRect.X,
+                y = innerRect.Y,
+                width = innerRect.Width,
+                height = innerRect.Height,
+            };
+
+            ImpellerRoundingRadii nativeInnerRadii = new()
+            {
+                top_left = new ImpellerPoint { x = innerRadii.TopLeft.X, y = innerRadii.TopLeft.Y },
+                bottom_left = new ImpellerPoint { x = innerRadii.BottomLeft.X, y = innerRadii.BottomLeft.Y },
+                top_right = new ImpellerPoint { x = innerRadii.TopRight.X, y = innerRadii.TopRight.Y },
+                bottom_right = new ImpellerPoint { x = innerRadii.BottomRight.X, y = innerRadii.BottomRight.Y },
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawRoundedRectDifference(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeOuterRect,
+                &nativeOuterRadii,
+                &nativeInnerRect,
+                &nativeInnerRadii,
                 (ImpellerPaint_*)paint.DangerousGetHandle());
         }
     }
@@ -351,6 +509,184 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
                 (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
                 &nativeBounds,
                 0);
+        }
+    }
+
+    /// <summary>
+    /// Draws a path with the specified paint.
+    /// </summary>
+    /// <param name="path">The path to draw.</param>
+    /// <param name="paint">The paint to use for filling or stroking.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="path"/> or <paramref name="paint"/> is null.</exception>
+    /// <remarks>
+    /// <para>
+    /// The path can be filled or stroked depending on the paint's draw style.
+    /// Use <see cref="ImpellerPaint.SetDrawStyle"/> to control fill vs. stroke rendering.
+    /// </para>
+    /// <para>
+    /// Paths are created using <see cref="ImpellerPathBuilder"/> and can contain lines,
+    /// curves, and complex shapes.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// using var pathBuilder = ImpellerPathBuilder.Create();
+    /// pathBuilder.MoveTo(new Point(100, 50));
+    /// pathBuilder.LineTo(new Point(150, 150));
+    /// pathBuilder.LineTo(new Point(50, 150));
+    /// pathBuilder.Close();
+    /// using var path = pathBuilder.CreatePath();
+    ///
+    /// using var paint = new ImpellerPaint();
+    /// paint.SetColor(Color.Blue);
+    /// paint.SetDrawStyle(DrawStyle.Fill);
+    /// builder.DrawPath(path, paint);
+    /// </code>
+    /// </example>
+    public void DrawPath(ImpellerPath path, ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        ArgumentNullException.ThrowIfNull(paint);
+
+        unsafe
+        {
+            NativeMethods.ImpellerDisplayListBuilderDrawPath(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerPath_*)path.DangerousGetHandle(),
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Clips subsequent drawing operations to the specified path.
+    /// </summary>
+    /// <param name="path">The path to use for clipping.</param>
+    /// <param name="clipOp">The clipping operation to perform. Defaults to <see cref="ClipOp.Intersect"/>.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="path"/> is null.</exception>
+    /// <remarks>
+    /// <para>
+    /// Drawing operations outside the path (or inside, depending on <paramref name="clipOp"/>) will be clipped.
+    /// The clip is affected by the current transform and respects the path's fill rule.
+    /// </para>
+    /// <para>
+    /// Use <see cref="ClipOp.Intersect"/> to restrict rendering to the path's interior.
+    /// Use <see cref="ClipOp.Difference"/> to exclude the path's interior from rendering.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// // Create a circular clip
+    /// using var pathBuilder = ImpellerPathBuilder.Create();
+    /// pathBuilder.AddOval(new Rect(0, 0, 200, 200));
+    /// using var clipPath = pathBuilder.CreatePath();
+    ///
+    /// builder.Save();
+    /// builder.ClipPath(clipPath, ClipOp.Intersect);
+    /// // Draw content that will be clipped to the circle
+    /// builder.DrawRect(new Rect(0, 0, 300, 300), paint);
+    /// builder.Restore();
+    /// </code>
+    /// </example>
+    public void ClipPath(ImpellerPath path, ClipOp clipOp = ClipOp.Intersect)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        unsafe
+        {
+            NativeMethods.ImpellerDisplayListBuilderClipPath(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerPath_*)path.DangerousGetHandle(),
+                (uint)clipOp);
+        }
+    }
+
+    /// <summary>
+    /// Clips the rendering region to a rounded rectangle.
+    /// </summary>
+    /// <param name="rect">The rectangle bounds.</param>
+    /// <param name="radii">The corner radii.</param>
+    /// <param name="op">The clip operation (default is Intersect).</param>
+    public void ClipRoundedRect(Rect rect, RoundingRadii radii, ClipOp op)
+    {
+        unsafe
+        {
+            ImpellerRect nativeRect = new()
+            {
+                x = rect.X,
+                y = rect.Y,
+                width = rect.Width,
+                height = rect.Height,
+            };
+
+            // Native struct has different field order: top_left, bottom_left, top_right, bottom_right
+            ImpellerRoundingRadii nativeRadii = new()
+            {
+                top_left = new ImpellerPoint { x = radii.TopLeft.X, y = radii.TopLeft.Y },
+                bottom_left = new ImpellerPoint { x = radii.BottomLeft.X, y = radii.BottomLeft.Y },
+                top_right = new ImpellerPoint { x = radii.TopRight.X, y = radii.TopRight.Y },
+                bottom_right = new ImpellerPoint { x = radii.BottomRight.X, y = radii.BottomRight.Y },
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderClipRoundedRect(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeRect,
+                &nativeRadii,
+                (uint)op);
+        }
+    }
+
+    /// <summary>
+    /// Draws another display list into this builder with the specified opacity.
+    /// </summary>
+    /// <param name="displayList">The display list to embed.</param>
+    /// <param name="opacity">The opacity to apply (0.0 = transparent, 1.0 = opaque).</param>
+    public void DrawDisplayList(ImpellerDisplayList displayList, float opacity)
+    {
+        ArgumentNullException.ThrowIfNull(displayList);
+
+        if (opacity < 0.0f || opacity > 1.0f)
+        {
+            throw new ArgumentOutOfRangeException(nameof(opacity), "Opacity must be between 0.0 and 1.0");
+        }
+
+        unsafe
+        {
+            NativeMethods.ImpellerDisplayListBuilderDrawDisplayList(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerDisplayList_*)displayList.DangerousGetHandle(),
+                opacity);
+        }
+    }
+
+    /// <summary>
+    /// Draws a shadow cast by a path.
+    /// </summary>
+    /// <param name="path">The path casting the shadow.</param>
+    /// <param name="color">The shadow color.</param>
+    /// <param name="elevation">The elevation of the shadow (affects size and softness).</param>
+    /// <param name="occluderIsTransparent">Whether the occluder is transparent.</param>
+    /// <param name="devicePixelRatio">The device pixel ratio for shadow quality.</param>
+    public void DrawShadow(ImpellerPath path, Color color, float elevation, bool occluderIsTransparent, float devicePixelRatio)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+
+        unsafe
+        {
+            ImpellerColor nativeColor = new()
+            {
+                red = color.R,
+                green = color.G,
+                blue = color.B,
+                alpha = color.A,
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawShadow(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerPath_*)path.DangerousGetHandle(),
+                &nativeColor,
+                elevation,
+                occluderIsTransparent,
+                devicePixelRatio);
         }
     }
 
