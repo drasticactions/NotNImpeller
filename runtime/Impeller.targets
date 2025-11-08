@@ -1,0 +1,66 @@
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Windows'))">WINDOWS</DefineConstants>
+        <DefineConstants Condition="$([MSBuild]::IsOSPlatform('Linux'))">LINUX</DefineConstants>
+        <DefineConstants Condition="$([MSBuild]::IsOSPlatform('OSX'))">MACOS</DefineConstants>
+        <IsWindows>$([MSBuild]::IsOSPlatform('Windows'))</IsWindows>
+        <IsLinux>$([MSBuild]::IsOSPlatform('Linux'))</IsLinux>
+        <IsOSX>$([MSBuild]::IsOSPlatform('OSX'))</IsOSX>
+    </PropertyGroup>
+    <ItemGroup Condition="(('$(Platform)' == 'iPhoneSimulator') OR $(RuntimeIdentifier.StartsWith('iossimulator')))">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)ios-simulator\libimpeller.dylib">
+                <Pack>true</Pack>
+                <PackageCopyToOutput>true</PackageCopyToOutput>
+                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+                <TargetPath>libimpeller.dylib</TargetPath>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="(('$(Platform)' == 'iPhone') OR ('$(RuntimeIdentifier)' == 'ios') OR $(RuntimeIdentifier.StartsWith('ios-')) OR $(RuntimeIdentifier.StartsWith('ios.')))">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)ios\libimpeller.dylib">
+                <Pack>true</Pack>
+                <PackageCopyToOutput>true</PackageCopyToOutput>
+                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+                <TargetPath>libimpeller.dylib</TargetPath>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst')) == true ">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)maccatalyst\libimpeller.dylib">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.dylib</TargetPath>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="$(TargetFramework.Contains('-windows')) == true ">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows\core\impeller.dll">
+                <Pack>true</Pack>
+                <PackageCopyToOutput>true</PackageCopyToOutput>
+                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+                <TargetPath>impeller.dll</TargetPath>
+            </None>
+    </ItemGroup>
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsWindows)">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows\core\impeller.dll">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>impeller.dll</TargetPath>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsOSX)">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)macos\libimpeller.dylib">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.dylib</TargetPath>
+        </None>
+    </ItemGroup>
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsLinux)">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)linux-x64\libimpeller.so">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.so</TargetPath>
+        </None>
+    </ItemGroup>
+</Project>
