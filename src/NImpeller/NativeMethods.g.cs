@@ -8,7 +8,7 @@ using System;
 using System.Runtime.InteropServices;
 
 
-namespace Impeller
+namespace Impeller.Internal
 {
     internal static unsafe partial class NativeMethods
     {

@@ -15,7 +15,7 @@ fn main() {
         .input_bindgen_file("bindings.rs")
         .rust_file_header("use super::impeller::*;")
         .csharp_dll_name("impeller")
-        .csharp_namespace("Impeller")
+        .csharp_namespace("Impeller.Internal")
         .csharp_class_accessibility("internal")
         .csharp_dll_name_if("IOS || MACOS || TVOS || MACCATALYST", "__Internal")
         .generate_to_file("impeller_ffi.rs", "../../src/NImpeller/NativeMethods.g.cs")
