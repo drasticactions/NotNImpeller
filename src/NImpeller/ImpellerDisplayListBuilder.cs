@@ -697,6 +697,211 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
     }
 
     /// <summary>
+    /// Draws a texture at the specified position.
+    /// </summary>
+    /// <param name="texture">The texture to draw. Must not be null or invalid.</param>
+    /// <param name="point">The position where the texture should be drawn (top-left corner).</param>
+    /// <param name="sampling">The sampling mode for texture filtering.</param>
+    /// <param name="paint">The paint configuration for blending and alpha. Must not be null or invalid.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="texture"/> or <paramref name="paint"/> is null.</exception>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="texture"/> or <paramref name="paint"/> is invalid.</exception>
+    /// <remarks>
+    /// <para>
+    /// The texture is drawn at its native size with the top-left corner at the specified point.
+    /// The current transform matrix applies to the drawing position.
+    /// </para>
+    /// <para>
+    /// <b>Sampling Modes:</b>
+    /// </para>
+    /// <list type="bullet">
+    /// <item><see cref="TextureSampling.NearestNeighbor"/> - Sharp, pixelated appearance. Best for pixel art.</item>
+    /// <item><see cref="TextureSampling.Linear"/> - Smooth, filtered appearance. Best for photographic images.</item>
+    /// </list>
+    /// </remarks>
+    /// <example>
+    /// Draw a texture at position (100, 50) with linear filtering:
+    /// <code>
+    /// using var texture = ImpellerTexture.CreateWithContents(
+    ///     context, descriptor, pixels);
+    /// using var paint = new ImpellerPaint();
+    ///
+    /// builder.DrawTexture(texture, new Point(100, 50),
+    ///     TextureSampling.Linear, paint);
+    /// </code>
+    /// </example>
+    public void DrawTexture(
+        ImpellerTexture texture,
+        Point point,
+        TextureSampling sampling,
+        ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(texture);
+        ArgumentNullException.ThrowIfNull(paint);
+
+        if (texture.IsInvalid)
+            throw new ArgumentException("Texture is invalid", nameof(texture));
+
+        unsafe
+        {
+            var nativePoint = new ImpellerPoint
+            {
+                x = point.X,
+                y = point.Y
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawTexture(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerTexture_*)texture.DangerousGetHandle(),
+                &nativePoint,
+                (uint)sampling,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Draws a rectangular region of a texture to a destination rectangle with optional scaling and cropping.
+    /// </summary>
+    /// <param name="texture">The texture to draw. Must not be null or invalid.</param>
+    /// <param name="source">The source rectangle within the texture (in texture pixel coordinates). Specifies which region of the texture to draw.</param>
+    /// <param name="destination">The destination rectangle on the canvas. The source region will be scaled to fit this rectangle.</param>
+    /// <param name="sampling">The sampling mode for texture filtering when scaling.</param>
+    /// <param name="paint">The paint configuration for blending and alpha. Must not be null or invalid.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="texture"/> or <paramref name="paint"/> is null.</exception>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="texture"/> or <paramref name="paint"/> is invalid.</exception>
+    /// <remarks>
+    /// <para>
+    /// This method allows precise control over both the source region (what part of the texture to draw)
+    /// and the destination region (where and how large to draw it). The source region is scaled to fit
+    /// the destination rectangle, enabling both cropping and scaling operations.
+    /// </para>
+    /// <para>
+    /// The current transform matrix applies to the destination rectangle coordinates.
+    /// </para>
+    /// <para>
+    /// <b>Sampling Mode Choice:</b>
+    /// </para>
+    /// <list type="bullet">
+    /// <item><see cref="TextureSampling.NearestNeighbor"/> - Preserves sharp edges during scaling. Best for pixel art and UI.</item>
+    /// <item><see cref="TextureSampling.Linear"/> - Smooths edges during scaling. Best for photographic images.</item>
+    /// </list>
+    /// </remarks>
+    /// <example>
+    /// Draw the top-left quarter of a 256×256 texture, scaled to 512×512:
+    /// <code>
+    /// using var texture = ImpellerTexture.CreateWithContents(
+    ///     context, descriptor, pixels);
+    /// using var paint = new ImpellerPaint();
+    ///
+    /// // Draw top-left 128×128 region, scaled to 512×512
+    /// builder.DrawTextureRect(
+    ///     texture,
+    ///     source: new Rect(0, 0, 128, 128),
+    ///     destination: new Rect(50, 50, 512, 512),
+    ///     TextureSampling.Linear,
+    ///     paint);
+    /// </code>
+    /// </example>
+    public void DrawTextureRect(
+        ImpellerTexture texture,
+        Rect source,
+        Rect destination,
+        TextureSampling sampling,
+        ImpellerPaint paint)
+    {
+        ArgumentNullException.ThrowIfNull(texture);
+        ArgumentNullException.ThrowIfNull(paint);
+
+        if (texture.IsInvalid)
+            throw new ArgumentException("Texture is invalid", nameof(texture));
+
+        unsafe
+        {
+            var nativeSource = new ImpellerRect
+            {
+                x = source.X,
+                y = source.Y,
+                width = source.Width,
+                height = source.Height
+            };
+
+            var nativeDest = new ImpellerRect
+            {
+                x = destination.X,
+                y = destination.Y,
+                width = destination.Width,
+                height = destination.Height
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawTextureRect(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerTexture_*)texture.DangerousGetHandle(),
+                &nativeSource,
+                &nativeDest,
+                (uint)sampling,
+                (ImpellerPaint_*)paint.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Draws a paragraph at the specified offset.
+    /// </summary>
+    /// <param name="paragraph">The paragraph to draw.</param>
+    /// <param name="offset">The offset at which to draw the paragraph's top-left corner.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="paragraph"/> is null.</exception>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="paragraph"/> is invalid.</exception>
+    /// <remarks>
+    /// <para>
+    /// The paragraph is drawn with its top-left corner at the specified offset position.
+    /// The current transform and clip state are applied to the paragraph.
+    /// </para>
+    /// <para>
+    /// The paragraph must have been created by calling <see cref="ImpellerParagraphBuilder.Build"/>.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// // Create and build a paragraph
+    /// using var builder = ImpellerParagraphBuilder.Create(typographyContext);
+    /// using var style = ImpellerParagraphStyle.Create();
+    /// using var paint = new ImpellerPaint();
+    ///
+    /// paint.SetColor(Color.Black);
+    /// style.SetForeground(paint);
+    /// style.SetFontSize(16);
+    ///
+    /// builder.PushStyle(style);
+    /// builder.AddText("Hello, World!");
+    /// using var paragraph = builder.Build(maxWidth: 400);
+    ///
+    /// // Draw the paragraph
+    /// displayListBuilder.DrawParagraph(paragraph, new Point(10, 10));
+    /// </code>
+    /// </example>
+    public void DrawParagraph(ImpellerParagraph paragraph, Point offset)
+    {
+        ArgumentNullException.ThrowIfNull(paragraph);
+
+        if (paragraph.IsInvalid)
+        {
+            throw new ArgumentException("Paragraph is invalid", nameof(paragraph));
+        }
+
+        unsafe
+        {
+            var nativeOffset = new ImpellerPoint
+            {
+                x = offset.X,
+                y = offset.Y
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderDrawParagraph(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                (ImpellerParagraph_*)paragraph.DangerousGetHandle(),
+                &nativeOffset);
+        }
+    }
+
+    /// <summary>
     /// Draws another display list into this builder with the specified opacity.
     /// </summary>
     /// <param name="displayList">The display list to embed.</param>
