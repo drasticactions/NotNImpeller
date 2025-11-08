@@ -1,7 +1,3 @@
-// <copyright file="ImpellerPath.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 using Impeller.Internal;
 
 namespace Impeller;

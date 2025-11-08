@@ -1,7 +1,3 @@
-// <copyright file="FontWeight.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 namespace Impeller;
 
 /// <summary>

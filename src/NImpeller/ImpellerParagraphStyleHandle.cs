@@ -1,7 +1,3 @@
-// <copyright file="ImpellerParagraphStyleHandle.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 using Impeller.Internal;

@@ -1,7 +1,3 @@
-// <copyright file="ImpellerImageFilter.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 using System.Runtime.InteropServices;
 using Impeller.Internal;
 

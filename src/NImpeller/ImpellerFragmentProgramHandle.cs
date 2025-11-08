@@ -1,7 +1,3 @@
-// <copyright file="ImpellerFragmentProgramHandle.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 using Microsoft.Win32.SafeHandles;
 using Impeller.Internal;
 

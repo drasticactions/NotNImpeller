@@ -1,7 +1,3 @@
-// <copyright file="ImpellerDisplayListBuilder.cs" company="Drastic Actions">
-// Copyright (c) Drastic Actions. All rights reserved.
-// </copyright>
-
 using Impeller.Internal;
 
 namespace Impeller;
@@ -354,6 +350,32 @@ public sealed class ImpellerDisplayListBuilder : IDisposable
         {
             NativeMethods.ImpellerDisplayListBuilderRestore(
                 (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Saves a new layer with optional bounds, paint effects, and backdrop filters.
+    /// </summary>
+    /// <param name="bounds">The bounds of the layer.</param>
+    /// <param name="paint">Optional paint to apply to the layer (can be null).</param>
+    /// <param name="backdrop">Optional backdrop image filter (can be null).</param>
+    public void SaveLayer(Rect bounds, ImpellerPaint? paint, ImpellerImageFilter? backdrop)
+    {
+        unsafe
+        {
+            ImpellerRect nativeBounds = new()
+            {
+                x = bounds.X,
+                y = bounds.Y,
+                width = bounds.Width,
+                height = bounds.Height,
+            };
+
+            NativeMethods.ImpellerDisplayListBuilderSaveLayer(
+                (ImpellerDisplayListBuilder_*)_handle.DangerousGetHandle(),
+                &nativeBounds,
+                paint != null ? (ImpellerPaint_*)paint.DangerousGetHandle() : null,
+                backdrop != null ? (ImpellerImageFilter_*)backdrop.DangerousGetHandle() : null);
         }
     }
 
