@@ -99,6 +99,9 @@ unsafe
                 paint.SetDrawStyle(DrawStyle.Fill);
                 builder.DrawPaint(paint);
 
+                paint.SetColor(Impeller.Color.Red);
+                builder.DrawRect(new Rect(100, 100, 200, 150), paint);
+
                 using var displayList = builder.CreateDisplayList();
 
                 Console.WriteLine("Render Loop Starting");
@@ -111,6 +114,7 @@ unsafe
                 while (!quit)
                 {
                     // Process events
+                    // This is claude coded, I don't know SDL.
                     Event evt;
                     while (sdl.PollEvent(&evt) != 0)
                     {
