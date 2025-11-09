@@ -290,11 +290,11 @@ static void DrawTranslationAnimation(
     float x = centerX + radius * MathF.Cos(angle);
     float y = centerY + radius * MathF.Sin(angle);
 
-    // Draw circle (using oval with equal width/height)
+    // Draw rect
     paint.SetColor(Impeller.Color.FromRGBA(0.9f, 0.3f, 0.3f, 1.0f));
     paint.SetDrawStyle(DrawStyle.Fill);
     float circleRadius = 25;
-    builder.DrawOval(new Rect(x - circleRadius, y - circleRadius, circleRadius * 2, circleRadius * 2), paint);
+    builder.DrawRect(new Rect(x - circleRadius, y - circleRadius, circleRadius * 2, circleRadius * 2), paint);
 }
 
 static void DrawScaleAnimation(
