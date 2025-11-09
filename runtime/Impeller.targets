@@ -6,23 +6,30 @@
         <IsWindows>$([MSBuild]::IsOSPlatform('Windows'))</IsWindows>
         <IsLinux>$([MSBuild]::IsOSPlatform('Linux'))</IsLinux>
         <IsOSX>$([MSBuild]::IsOSPlatform('OSX'))</IsOSX>
+        <IsArm64>false</IsArm64>
+        <IsArm64 Condition="'$(Platform)' == 'ARM64' OR '$(PlatformTarget)' == 'ARM64' OR $(RuntimeIdentifier.Contains('arm64'))">true</IsArm64>
+        <IsX64>false</IsX64>
+        <IsX64 Condition="'$(Platform)' == 'x64' OR '$(PlatformTarget)' == 'x64' OR $(RuntimeIdentifier.Contains('x64')) OR ('$(IsArm64)' == 'false' AND '$(Platform)' != 'ARM64' AND '$(PlatformTarget)' != 'ARM64')">true</IsX64>
     </PropertyGroup>
+    
     <ItemGroup Condition="(('$(Platform)' == 'iPhoneSimulator') OR $(RuntimeIdentifier.StartsWith('iossimulator')))">
         <None Visible="false" Include="$(MSBuildThisFileDirectory)ios-simulator\libimpeller.dylib">
-                <Pack>true</Pack>
-                <PackageCopyToOutput>true</PackageCopyToOutput>
-                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-                <TargetPath>libimpeller.dylib</TargetPath>
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.dylib</TargetPath>
         </None>
     </ItemGroup>
+    
     <ItemGroup Condition="(('$(Platform)' == 'iPhone') OR ('$(RuntimeIdentifier)' == 'ios') OR $(RuntimeIdentifier.StartsWith('ios-')) OR $(RuntimeIdentifier.StartsWith('ios.')))">
         <None Visible="false" Include="$(MSBuildThisFileDirectory)ios\libimpeller.dylib">
-                <Pack>true</Pack>
-                <PackageCopyToOutput>true</PackageCopyToOutput>
-                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-                <TargetPath>libimpeller.dylib</TargetPath>
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.dylib</TargetPath>
         </None>
     </ItemGroup>
+    
     <ItemGroup Condition="$(TargetFramework.Contains('-maccatalyst')) == true ">
         <None Visible="false" Include="$(MSBuildThisFileDirectory)maccatalyst\libimpeller.dylib">
             <Pack>true</Pack>
@@ -31,22 +38,43 @@
             <TargetPath>libimpeller.dylib</TargetPath>
         </None>
     </ItemGroup>
-    <ItemGroup Condition="$(TargetFramework.Contains('-windows')) == true ">
-        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows\core\impeller.dll">
-                <Pack>true</Pack>
-                <PackageCopyToOutput>true</PackageCopyToOutput>
-                <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-                <TargetPath>impeller.dll</TargetPath>
-            </None>
-    </ItemGroup>
-    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsWindows)">
-        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows\core\impeller.dll">
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-windows')) == true AND '$(IsArm64)' == 'true'">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows-arm64\core\impeller.dll">
             <Pack>true</Pack>
             <PackageCopyToOutput>true</PackageCopyToOutput>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <TargetPath>impeller.dll</TargetPath>
         </None>
     </ItemGroup>
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-windows')) == true AND '$(IsArm64)' == 'false'">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows-x64\core\impeller.dll">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>impeller.dll</TargetPath>
+        </None>
+    </ItemGroup>
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsWindows) AND '$(IsArm64)' == 'true'">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows-arm64\core\impeller.dll">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>impeller.dll</TargetPath>
+        </None>
+    </ItemGroup>
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsWindows) AND '$(IsArm64)' == 'false'">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)windows-x64\core\impeller.dll">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>impeller.dll</TargetPath>
+        </None>
+    </ItemGroup>
+    
     <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsOSX)">
         <None Visible="false" Include="$(MSBuildThisFileDirectory)macos\libimpeller.dylib">
             <Pack>true</Pack>
@@ -55,7 +83,17 @@
             <TargetPath>libimpeller.dylib</TargetPath>
         </None>
     </ItemGroup>
-    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsLinux)">
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsLinux) AND '$(IsArm64)' == 'true'">
+        <None Visible="false" Include="$(MSBuildThisFileDirectory)linux-arm64\libimpeller.so">
+            <Pack>true</Pack>
+            <PackageCopyToOutput>true</PackageCopyToOutput>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <TargetPath>libimpeller.so</TargetPath>
+        </None>
+    </ItemGroup>
+    
+    <ItemGroup Condition="$(TargetFramework.Contains('-')) == false AND $(IsLinux) AND '$(IsArm64)' == 'false'">
         <None Visible="false" Include="$(MSBuildThisFileDirectory)linux-x64\libimpeller.so">
             <Pack>true</Pack>
             <PackageCopyToOutput>true</PackageCopyToOutput>
