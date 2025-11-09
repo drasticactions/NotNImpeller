@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="../src/NImpeller/NImpeller.csproj" />
   <Project Path="AnimationDemo/AnimationDemo.csproj" />
+  <Project Path="DrawingDemo/DrawingDemo.csproj" />
   <Project Path="MatrixDemo/MatrixDemo.csproj" />
   <Project Path="NImpeller.Samples/NImpeller.Samples.csproj" />
   <Project Path="SmokeTest/SmokeTest.csproj" />

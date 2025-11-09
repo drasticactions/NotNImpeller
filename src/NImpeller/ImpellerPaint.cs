@@ -121,6 +121,40 @@ public sealed class ImpellerPaint : IDisposable
     }
 
     /// <summary>
+    /// Sets the stroke cap style for line endpoints.
+    /// </summary>
+    /// <param name="cap">The stroke cap style.</param>
+    /// <remarks>
+    /// This property only affects drawing when the draw style is set to <see cref="DrawStyle.Stroke"/>.
+    /// </remarks>
+    public void SetStrokeCap(StrokeCap cap)
+    {
+        unsafe
+        {
+            NativeMethods.ImpellerPaintSetStrokeCap(
+                (ImpellerPaint_*)_handle.DangerousGetHandle(),
+                (uint)cap);
+        }
+    }
+
+    /// <summary>
+    /// Sets the stroke join style for connected line segments.
+    /// </summary>
+    /// <param name="join">The stroke join style.</param>
+    /// <remarks>
+    /// This property only affects drawing when the draw style is set to <see cref="DrawStyle.Stroke"/>.
+    /// </remarks>
+    public void SetStrokeJoin(StrokeJoin join)
+    {
+        unsafe
+        {
+            NativeMethods.ImpellerPaintSetStrokeJoin(
+                (ImpellerPaint_*)_handle.DangerousGetHandle(),
+                (uint)join);
+        }
+    }
+
+    /// <summary>
     /// Sets the stroke miter limit.
     /// </summary>
     /// <param name="miter">The miter limit value.</param>
@@ -135,6 +169,181 @@ public sealed class ImpellerPaint : IDisposable
             NativeMethods.ImpellerPaintSetStrokeMiter(
                 (ImpellerPaint_*)_handle.DangerousGetHandle(),
                 miter);
+        }
+    }
+
+    /// <summary>
+    /// Sets the blend mode for this paint.
+    /// </summary>
+    /// <param name="mode">The blend mode.</param>
+    /// <remarks>
+    /// The blend mode determines how the source color (from this paint) is combined
+    /// with the destination color (already on the surface).
+    /// </remarks>
+    public void SetBlendMode(BlendMode mode)
+    {
+        unsafe
+        {
+            NativeMethods.ImpellerPaintSetBlendMode(
+                (ImpellerPaint_*)_handle.DangerousGetHandle(),
+                (uint)mode);
+        }
+    }
+
+    /// <summary>
+    /// Sets a color source (such as a gradient) for this paint.
+    /// </summary>
+    /// <param name="colorSource">The color source to use for rendering.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="colorSource"/> is null.</exception>
+    /// <remarks>
+    /// <para>
+    /// When a color source is set, it replaces any solid color previously set with <see cref="SetColor"/>.
+    /// Color sources and solid colors are mutually exclusive - only one can be active at a time.
+    /// </para>
+    /// <para>
+    /// The color source can be used with both <see cref="DrawStyle.Fill"/> and <see cref="DrawStyle.Stroke"/>
+    /// operations. For stroke operations, the gradient follows the stroke path.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// using var gradient = ImpellerColorSource.CreateLinearGradient(
+    ///     startPoint: new Point(0, 0),
+    ///     endPoint: new Point(200, 0),
+    ///     colors: new[] { Color.Red, Color.Blue });
+    ///
+    /// using var paint = new ImpellerPaint();
+    /// paint.SetColorSource(gradient);
+    /// paint.SetDrawStyle(DrawStyle.Fill);
+    ///
+    /// // Draw rectangle filled with gradient
+    /// builder.DrawRect(new Rect(0, 0, 200, 100), paint);
+    ///
+    /// // Reuse paint with stroke
+    /// paint.SetDrawStyle(DrawStyle.Stroke);
+    /// paint.SetStrokeWidth(5);
+    /// builder.DrawOval(new Rect(250, 0, 200, 100), paint);
+    /// </code>
+    /// </example>
+    public void SetColorSource(ImpellerColorSource colorSource)
+    {
+        if (colorSource == null)
+        {
+            throw new ArgumentNullException(nameof(colorSource));
+        }
+
+        unsafe
+        {
+            NativeMethods.ImpellerPaintSetColorSource(
+                (ImpellerPaint_*)_handle.DangerousGetHandle(),
+                (ImpellerColorSource_*)colorSource.DangerousGetHandle());
+        }
+    }
+
+    /// <summary>
+    /// Releases all resources used by the <see cref="ImpellerPaint"/>.
+    /// </summary>
+    /// <remarks>
+    /// This method is safe to call multiple times. After the first call, subsequent calls have no effect.
+    /// The underlying native resources will be released via the SafeHandle finalizer if Dispose is not called.
+    /// </remarks>
+    /// <summary>
+    /// Sets a color filter for this paint, transforming colors during rendering.
+    /// </summary>
+    /// <param name="filter">The color filter to apply, or null to clear the current filter.</param>
+    /// <remarks>
+    /// <para>
+    /// Color filters transform the color of rendered content without changing geometry.
+    /// When a color filter is set, it affects all drawing operations including fills, strokes, and text.
+    /// </para>
+    /// <para>
+    /// If a color source (gradient) is also set, the color filter is applied to the gradient result.
+    /// </para>
+    /// <para>
+    /// Pass null to remove the current color filter and return to normal color processing.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// using var paint = new ImpellerPaint();
+    /// using var tintFilter = ImpellerColorFilter.CreateBlend(Color.Red, BlendMode.SourceOver);
+    /// paint.SetColorFilter(tintFilter);
+    /// builder.DrawRect(new Rect(0, 0, 200, 100), paint);
+    /// </code>
+    /// </example>
+    public void SetColorFilter(ImpellerColorFilter? filter)
+    {
+        unsafe
+        {
+            var filterPtr = filter == null ? null : (ImpellerColorFilter_*)filter.DangerousGetHandle();
+            NativeMethods.ImpellerPaintSetColorFilter((ImpellerPaint_*)_handle.DangerousGetHandle(), filterPtr);
+        }
+    }
+
+    /// <summary>
+    /// Sets an image filter for this paint, applying post-processing effects to rasterized content.
+    /// </summary>
+    /// <param name="filter">The image filter to apply, or null to clear the current filter.</param>
+    /// <remarks>
+    /// <para>
+    /// Image filters apply effects to the final rasterized result after shapes are drawn.
+    /// Common effects include blur, dilation, erosion, matrix transforms, and compositions.
+    /// </para>
+    /// <para>
+    /// Image filters affect the entire rendered result, not individual primitives.
+    /// </para>
+    /// <para>
+    /// Pass null to remove the current image filter and return to unfiltered rendering.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// using var paint = new ImpellerPaint();
+    /// using var blurFilter = ImpellerImageFilter.CreateBlur(5.0f);
+    /// paint.SetImageFilter(blurFilter);
+    /// builder.DrawRect(new Rect(0, 0, 200, 100), paint);
+    /// </code>
+    /// </example>
+    public void SetImageFilter(ImpellerImageFilter? filter)
+    {
+        unsafe
+        {
+            var filterPtr = filter == null ? null : (ImpellerImageFilter_*)filter.DangerousGetHandle();
+            NativeMethods.ImpellerPaintSetImageFilter((ImpellerPaint_*)_handle.DangerousGetHandle(), filterPtr);
+        }
+    }
+
+    /// <summary>
+    /// Sets a mask filter for this paint, applying edge effects to shapes.
+    /// </summary>
+    /// <param name="filter">The mask filter to apply, or null to clear the current filter.</param>
+    /// <remarks>
+    /// <para>
+    /// Mask filters apply effects to shape edges such as blur for soft shadows and glows.
+    /// They affect the shape boundary and can create various edge effects based on the blur style.
+    /// </para>
+    /// <para>
+    /// Mask filters work with both filled and stroked shapes, affecting the edges according to
+    /// the configured blur style (Normal, Solid, Outer, or Inner).
+    /// </para>
+    /// <para>
+    /// Pass null to remove the current mask filter and return to sharp edges.
+    /// </para>
+    /// </remarks>
+    /// <example>
+    /// <code>
+    /// using var paint = new ImpellerPaint();
+    /// using var shadowFilter = ImpellerMaskFilter.CreateBlur(BlurStyle.Solid, 5.0f);
+    /// paint.SetMaskFilter(shadowFilter);
+    /// builder.DrawRect(new Rect(50, 50, 200, 100), paint);
+    /// </code>
+    /// </example>
+    public void SetMaskFilter(ImpellerMaskFilter? filter)
+    {
+        unsafe
+        {
+            var filterPtr = filter == null ? null : (ImpellerMaskFilter_*)filter.DangerousGetHandle();
+            NativeMethods.ImpellerPaintSetMaskFilter((ImpellerPaint_*)_handle.DangerousGetHandle(), filterPtr);
         }
     }
 
