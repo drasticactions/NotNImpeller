@@ -1,6 +1,8 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Reflection;
+using System.Runtime.InteropServices;
 using Impeller;
 using Silk.NET.SDL;
+using StbImageSharp;
 using Color = Impeller.Color;
 
 Console.WriteLine("Texture Demo");
@@ -94,10 +96,34 @@ unsafe
                 const int imageSize = 64;
                 var physicsState = PhysicsState.CreateInitial(width, height, imageSize);
 
+                // Logo
+                var logoData = Utilities.GetPlaceholderIcon();
+                if (logoData == null)
+                {
+                    Console.WriteLine("Failed to load placeholder icon");
+                    return;
+                }
+
+                ImageResult image = ImageResult.FromMemory(logoData, ColorComponents.RedGreenBlueAlpha);
+
+                var descriptor = new TextureDescriptor
+                {
+                    PixelFormat = Impeller.PixelFormat.RGBA8888,
+                    Size = new Size(image.Width, image.Height),
+                    MipCount = 1
+                };
+
+                // Create Impeller texture
+                var texture = ImpellerTexture.CreateWithContents(
+                    context,
+                    descriptor,
+                    image.Data);
+                
+                // ImpellerTexture? texture = null;
+
                 // Timing
                 ulong lastTicks = sdl.GetTicks64();
                 ImpellerDisplayList? currentDisplayList = null;
-                ImpellerTexture? texture = null;
                 bool quit = false;
                 bool needsSurfaceRecreate = false;
 
@@ -445,5 +471,43 @@ public readonly record struct PhysicsState(
         float clampedX = Math.Clamp(X, 0, Math.Max(0, viewportWidth - ImageSize));
         float clampedY = Math.Clamp(Y, 0, Math.Max(0, viewportHeight - ImageSize));
         return new PhysicsState(clampedX, clampedY, VelocityX, VelocityY, ImageSize, Hue);
+    }
+}
+
+static class Utilities
+{
+    /// <summary>
+    /// Get the Default Placeholder Icon.
+    /// </summary>
+    /// <returns>Image Byte Array.</returns>
+    /// <exception cref="Exception">Thrown if can't get the image.</exception>
+    public static byte[] GetPlaceholderIcon()
+    {
+        var resource = GetResourceFileContent("Avalonia_logo.png");
+        if (resource is null)
+        {
+            throw new Exception("Failed to get placeholder icon.");
+        }
+
+        using MemoryStream ms = new MemoryStream();
+        resource.CopyTo(ms);
+        return ms.ToArray();
+    }
+
+    /// <summary>
+    /// Get Resource File Content via FileName.
+    /// </summary>
+    /// <param name="fileName">Filename.</param>
+    /// <returns>Stream.</returns>
+    public static Stream? GetResourceFileContent(string fileName)
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var resourceName = "TextureDemo." + fileName;
+        if (assembly is null)
+        {
+            return null;
+        }
+
+        return assembly.GetManifestResourceStream(resourceName);
     }
 }
