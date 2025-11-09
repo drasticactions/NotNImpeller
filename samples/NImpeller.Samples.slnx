@@ -5,5 +5,6 @@
   <Project Path="MatrixDemo/MatrixDemo.csproj" />
   <Project Path="NImpeller.Samples/NImpeller.Samples.csproj" />
   <Project Path="SmokeTest/SmokeTest.csproj" />
+  <Project Path="TextureDemo/TextureDemo.csproj" />
   <Project Path="TypographyDemo/TypographyDemo.csproj" />
 </Solution>
